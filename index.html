@@ -389,7 +389,12 @@
   .paper .where b { font-weight: 700; }
   .paper .addr-line { font-size: 14px; opacity: .85; text-wrap: balance; }
   .ev-map { display: inline-block; margin-top: 12px; padding: 6px 16px; border-radius: 20px; border: 1px solid var(--gold-light); color: var(--gold-light); text-decoration: none; font-family: var(--f-caps); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
-  .paper .dress { display: inline-block; margin-top: 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 3px 12px; border: 1px solid rgba(246,217,138,.6); border-radius: 20px; }
+  .paper .part + .part { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(246,217,138,.45); }
+  .paper .when + .part { margin-top: 6px; }
+  .paper .slot { font-size: 18px; line-height: 1.35; color: var(--white); }
+  .paper .slot span { display: block; font-size: 16px; opacity: .92; margin-top: 8px; }
+  .paper .slot b { font-size: 19px; }
+  .paper .theme { font-size: 16px; line-height: 1.35; margin-top: 8px; color: var(--gold-light); }
   .tassel { display: block; width: 8px; height: 30px; margin: 0 auto; background: linear-gradient(90deg, #a8792c, #f6d98a, #a8792c); border-radius: 2px 2px 6px 6px; }
   .lantern {
     position: relative; flex: none; width: 26px; height: 40px; margin-top: 90px;
@@ -790,24 +795,21 @@ const CONFIG = {
     parents: "D/o Lt. Haridas Anil Saha & Smt. Madhumita Saha",
     photo: "assets/bride.webp"
   },
-  weddingDate: "2027-03-14T19:00:00", // countdown isi time tak chalega
-  weddingTimeText: "7:00 PM onwards",
-  engagement: {
-    date: "2026-12-06T12:00:00",      // khali rahe to card par "Date jald hi" dikhega
-    timeText: "",                     // e.g. "6:00 PM onwards"
-    venue: "The Fern (By Marriott)"
-  },
+  weddingDate: "2027-03-14T12:48:00", // countdown isi time tak chalega (Maharashtrian wedding)
   rsvpBy: "1 March 2027",
-  // Wedding ki date asli hai; baaki events ki dates/time/venue abhi andaaze se hain — apni details se badlein
-  // time / venue / dress khali chhodo to card par nahi dikhega
+  // Har card: icon, date aur "parts" (ek card mein ek ya zyada events). title / theme / times khali chhod sakte hain
   events: [
-    { name: "Engagement",     icon: "ring",      subtitle: "Ek anguthi, ek vaada",             date: "6 Dec 2026",  time: "", venue: "The Fern (By Marriott)", dress: "",
-      address: "Western Express Hwy, Laxmi Baug, Kashimira, Mira Road East, Mumbai, Mira Bhayandar, Maharashtra 401107, India" },
-    { name: "Sangeet",        icon: "sangeet",   subtitle: "Ek shaam dhol aur dhamaal ke naam", date: "12 Mar 2027", time: "", venue: "", dress: "" },
-    { name: "Haldi (Groom)",  icon: "haldi-groom",     subtitle: "Haldi ki rasam, apno ke sang",      date: "13 Mar 2027", time: "", venue: "", dress: "" },
-    { name: "Haldi (Bride)",  icon: "haldi-bride",     subtitle: "Haldi ki rasam, apno ke sang",      date: "14 Mar 2027", time: "", venue: "", dress: "" },
-    { name: "Wedding",        icon: "wedding",   subtitle: "Baraat, Jaimala aur Saat Phere",    date: "14 Mar 2027", time: "7:00 PM", venue: "", dress: "" },
-    { name: "Reception",      icon: "reception", subtitle: "Aashirwad samaroh",                date: "16 Mar 2027", time: "", venue: "", dress: "" }
+    { icon: "sangeet", date: "12 Mar 2027", parts: [
+      { name: "Aiburo Bhaat", times: ["1:30 PM onwards"] },
+      { name: "Sangeet", title: "Sangeet Under the Stars", theme: "Pearls and Blues", times: ["7 PM onwards"] } ] },
+    { icon: "haldi-groom", date: "13 Mar 2027", parts: [
+      { name: "Haldi", title: "The Golden Affair", theme: "Golden Hues", times: ["11 AM onwards"] } ] },
+    { icon: "mehndi", date: "13 Mar 2027", parts: [
+      { name: "Mehndi", title: "Sand, Sea and Henna", theme: "Pink Paradise", times: ["6 PM onwards"] } ] },
+    { icon: "wedding", date: "14 Mar 2027", parts: [
+      { name: "Wedding", title: "The Art of Indian Attire", times: ["Maharashtrian Wedding: 12:48 PM", "Bengali Wedding: 5:52 PM"] } ] },
+    { icon: "reception", date: "14 Mar 2027", parts: [
+      { name: "Reception", title: "The Art of Indian Attire", times: ["8 PM onwards"] } ] }
   ],
   venue: {
     name: "Shubh Vivah Banquet Hall",
@@ -891,10 +893,27 @@ function brideSVG() {
 }
 
 // golden illustrated icons for the event cards (assets/icon-*.webp); the drawn ICONS below are the fallback
+// Mehndi: a golden hand with henna, drawn to sit beside the picture icons
+const MEHNDI_SVG = `<svg class="ev-icon-img" viewBox="0 0 110 100" aria-hidden="true">
+  <defs><linearGradient id="mhG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".5" stop-color="#f0bd4e"/><stop offset="1" stop-color="#bf7f1c"/></linearGradient></defs>
+  <g fill="url(#mhG)" stroke="#8a5512" stroke-width="1.4" stroke-linejoin="round">
+    <rect x="33" y="17" width="10.5" height="42" rx="5.2" transform="rotate(-13 38 59)"/>
+    <rect x="44.5" y="7" width="10.5" height="50" rx="5.2" transform="rotate(-4 50 57)"/>
+    <rect x="56" y="8" width="10.5" height="50" rx="5.2" transform="rotate(5 61 57)"/>
+    <rect x="67" y="20" width="9.5" height="40" rx="4.7" transform="rotate(15 72 60)"/>
+    <path d="M35 50 Q33 58 29 55 L20 45 Q14 41 13 47 Q13 51 17 56 L31 74 Q38 83 40 86 V97 H70 V86 Q79 74 78 54 L74 50 Q55 44 35 50Z"/>
+  </g>
+  <g fill="none" stroke="#7a2e0c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="57" cy="66" r="4"/>
+    <path d="M57 62 q-4 -5 0 -9 q4 4 0 9 M57 70 q-4 5 0 9 q4 -4 0 -9 M53 66 q-5 -4 -9 0 q4 4 9 0 M61 66 q5 -4 9 0 q-4 4 -9 0"/>
+    <path d="M40 87 H70 M40 92 q3.7 -4 7.5 0 q3.7 4 7.5 0 q3.7 -4 7.5 0 q3.7 4 7.5 0"/>
+    <path d="M31 26 l8 -2 M32 31 l8 -2 M33.500 40 l6 6 M45 17 h9 M45 22 h9 M50 30 v11 M47 34 l3 3 l3 -3 M59 17 l9 1 M58.500 22 l9 1 M62 31 l-1 11 M59 35 l3 3 l3 -2 M75 30 l8 2 M74 35 l8 2 M19 50 l6 7"/>
+  </g>
+  <g fill="#7a2e0c"><circle cx="57" cy="66" r="1.500"/><circle cx="48" cy="57" r="1.300"/><circle cx="66" cy="57" r="1.300"/><circle cx="48" cy="75" r="1.300"/><circle cx="66" cy="75" r="1.300"/></g>
+</svg>`;
 const ICON_IMG = { ring: 'ring', sangeet: 'sangeet', 'haldi-groom': 'haldi-groom', 'haldi-bride': 'haldi-bride', haldi: 'haldi-groom', wedding: 'wedding', reception: 'reception' };
 const ICONS = {
   haldi: '<path d="M8 24 H40 Q38 38 24 38 Q10 38 8 24Z"/><path d="M10 24 Q24 17 38 24" fill="#f4c430"/><circle cx="18" cy="14" r="1.6"/><circle cx="28" cy="11" r="1.6"/><circle cx="34" cy="16" r="1.6"/>',
-  mehendi: '<path d="M24 6 C34 14 38 26 24 42 C10 26 14 14 24 6Z"/><path d="M24 12 V38 M24 20 L18 16 M24 26 L30 21 M24 32 L18 28"/>',
   sangeet: '<ellipse cx="12" cy="24" rx="4" ry="10"/><ellipse cx="36" cy="24" rx="4" ry="10"/><path d="M12 14 H36 M12 34 H36 M12 14 L20 34 L28 14 L36 34"/>',
   wedding: '<path d="M16 24 Q10 36 24 41 Q38 36 32 24Z"/><path d="M18 24 H30 M20 24 V20 H28 V24"/><circle cx="24" cy="14" r="5" fill="#a0522d"/><path d="M19 18 L12 12 M29 18 L36 12 M24 9 V5"/>',
   reception: '<path d="M8 30 Q24 44 40 30Z"/><path d="M24 28 C18 20 24 12 24 7 C24 12 30 20 24 28Z" fill="#ffb347"/>',
@@ -975,13 +994,16 @@ $('timeline').innerHTML = CONFIG.events.map((e, i) => `
       <div class="scroll" style="--d:${(i * -.9).toFixed(1)}s">
         <span class="rod"></span>
         <div class="paper">
-          ${ICON_IMG[e.icon] ? `<img class="ev-icon-img" src="assets/icon-${ICON_IMG[e.icon]}.webp" alt="" loading="lazy">` : `<svg class="ev-icon" viewBox="0 0 48 48" fill="none" stroke="#f6d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[e.icon] || ICONS.wedding}</svg>`}
-          <h3>${esc(e.name)}</h3>
-          <p class="sub">${esc(e.subtitle || '')}</p>
-          <p class="when">${esc([e.date, e.time].filter(Boolean).join(' · '))}</p>
+          ${e.icon === 'mehndi' ? MEHNDI_SVG : ICON_IMG[e.icon] ? `<img class="ev-icon-img" src="assets/icon-${ICON_IMG[e.icon]}.webp" alt="" loading="lazy">` : `<svg class="ev-icon" viewBox="0 0 48 48" fill="none" stroke="#f6d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[e.icon] || ICONS.wedding}</svg>`}
+          <p class="when">${esc(e.date)}</p>
+          ${e.parts.map(p => `<div class="part">
+            <h3>${esc(p.name)}</h3>
+            ${p.title ? `<p class="sub">${esc(p.title)}</p>` : ''}
+            ${(p.times || []).map(t => { const [k, v] = t.split(': '); return v ? `<p class="slot"><span>${esc(k)}</span><b>${esc(v)}</b></p>` : `<p class="slot"><b>${esc(t)}</b></p>`; }).join('')}
+            ${p.theme ? `<p class="theme">Color theme: <b>${esc(p.theme)}</b></p>` : ''}
+          </div>`).join('')}
           ${e.venue ? `<p class="where"><b>${esc(e.venue)}</b></p>` : ''}
           ${e.address ? `<p class="where addr-line">${esc(e.address)}</p><a class="ev-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([e.venue, e.address].filter(Boolean).join(', '))}">Get Directions</a>` : ''}
-          ${e.dress ? `<span class="dress">Dress code: ${esc(e.dress)}</span>` : ''}
         </div>
         <span class="rod"></span>
         <span class="tassel"></span>
