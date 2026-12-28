@@ -178,46 +178,46 @@
     position: relative; z-index: 2; overflow: hidden;
     min-height: 100vh; min-height: 100svh;
     display: flex; justify-content: center; align-items: flex-end;
-    background: #f3a35c;
+    background: #dcb58d;
   }
-  /* The palace photo (names erased from its sky) sits in a 3:2 box that covers the hero; the names are live text
-     placed on that box in its own units (cqw), so they land in the sky at the same spot on every screen */
-  @media (min-aspect-ratio: 3/2) {
-    #hero { min-height: 0; aspect-ratio: 1536 / 1024; }
+  /* Beach scene. Wide screens: the whole picture edge to edge, and the hero takes the picture's own shape.
+     Portrait screens: a tall version (couple, peacock and sunset at the bottom, open sky above for the names). */
+  @media (min-aspect-ratio: 4/5) {
+    #hero { min-height: 0; aspect-ratio: 1806 / 871; }
   }
-  .hero-scene {
-    position: absolute; left: 50%; top: 50%; width: max(100%, 150svh); aspect-ratio: 3 / 2;
-    transform: translate(-50%, -50%); container-type: inline-size;
-  }
-  .hero-zoom { position: absolute; inset: 0; transform-origin: 50% 0; animation: kenburns 24s ease-in-out infinite alternate; }
-  .hero-zoom > img { width: 100%; height: 100%; display: block; max-width: none; }
-  @keyframes kenburns { to { transform: scale(1.08); } }
+  .hero-scene { position: absolute; inset: 0; container-type: inline-size; }
+  .hero-zoom { position: absolute; inset: 0; transform-origin: 50% 100%; animation: kenburns 24s ease-in-out infinite alternate; }
+  .hero-zoom img { width: 100%; height: 100%; display: block; max-width: none; object-fit: cover; object-position: 50% 100%; }
+  @keyframes kenburns { to { transform: scale(1.03); } }
   .hero-title {
-    position: absolute; left: 50.8%; top: 12%; transform: translateX(-50%);
+    position: absolute; left: 47.5%; top: 5%; transform: translateX(-50%);
     display: flex; flex-direction: column; align-items: center; text-align: center; white-space: nowrap;
   }
-  /* tall screens (phones): sit the names lower in the sky, clear of the top edge, and a touch smaller */
-  @media (max-aspect-ratio: 1/1) {
-    .hero-title { top: 19%; }
-    .hero-names .nm { font-size: min(5.7cqw, 10vw) !important; }
-  }
-  .hero-pre { font-family: var(--f-script); font-size: min(2.9cqw, 7vw); line-height: 1.1; color: #b07a2a; text-shadow: 0 1px 6px rgba(255,240,210,.8); }
-  .hero-orn { width: min(22cqw, 52vw); height: auto; display: block; margin: .5cqw 0; }
+  .hero-pre { font-family: var(--f-script); font-size: 2.5cqw; line-height: 1.1; color: #6b4410; text-shadow: 0 1px 8px rgba(255,255,255,.75); }
+  .hero-orn { width: 17cqw; height: auto; display: block; margin: .5cqw 0; }
   .hero-orn.flip { transform: scaleY(-1); }
   .hero-names { display: flex; flex-direction: column; align-items: center; }
   .hero-names .nm {
     font-family: var(--f-caps); font-weight: 700; line-height: 1.05; letter-spacing: .02em;
-    font-size: min(5.7cqw, 11vw); color: #8b1426;
+    font-size: 3.7cqw; color: #8b1426;
     text-shadow: 0 1px 0 rgba(255,240,220,.55), 0 3px 14px rgba(255,226,180,.55);
   }
   .hero-names .amp {
-    font-family: var(--f-script); font-weight: 400; line-height: .95; font-size: min(4.4cqw, 9vw);
-    background: linear-gradient(180deg, #f6d98a, #b98a3a 60%, #8a6420); -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-family: var(--f-script); font-weight: 400; line-height: .95; font-size: 2.9cqw;
+    background: linear-gradient(180deg, #c08a2e, #8f6118 60%, #6f4a10); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  @media (max-aspect-ratio: 4/5) {
+    .hero-title { left: 50%; top: 15%; }
+    .hero-pre { font-size: 8cqw; }
+    .hero-orn { width: 54cqw; margin: 1.4cqw 0; }
+    .hero-names .nm { font-size: 10cqw; }
+    .hero-names .amp { font-size: 8.5cqw; }
   }
   .scroll-hint {
     position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
-    font-family: var(--f-caps); font-size: 12px; letter-spacing: .3em; color: var(--gold-light); animation: bob 2s infinite;
+    font-family: var(--f-caps); font-size: 12px; letter-spacing: .3em; color: #4a3212; text-shadow: 0 0 8px rgba(255,246,228,.9); animation: bob 2s infinite;
   }
+  @media (max-aspect-ratio: 4/5) { .scroll-hint { left: 17%; white-space: nowrap; } }   /* on the open sand, clear of the couple */
   @keyframes bob { 50% { transform: translate(-50%, 8px); } }
 
   /* ---------- Sections ---------- */
@@ -486,7 +486,7 @@
   .theme-sage .invite-mandala { display: none; }
   .invite-baraat { display: none; width: min(760px, 100%); aspect-ratio: 1300 / 577; height: auto; margin: 0 auto 18px; filter: drop-shadow(0 6px 10px rgba(60,50,30,.12)); }
   .theme-sage .invite-baraat { display: block; }
-  .theme-sage .hero-names .nm { color: #3f5640; text-shadow: 0 1px 0 rgba(255,250,235,.6), 0 3px 14px rgba(255,240,210,.6); }
+  .theme-sage .hero-names .nm { color: #2f4a34; text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 2px 16px rgba(255,255,255,.65); }
   .theme-sage .paper {
     background: linear-gradient(180deg, #5f7a5f, #3f5640);
     box-shadow: inset 0 0 0 8px #48604a, inset 0 0 0 9.5px var(--gold), inset 0 0 40px rgba(0,0,0,.25);
@@ -599,11 +599,14 @@
 <button id="musicBtn" aria-label="Music on or off">♪</button>
 <audio id="bgMusic" loop preload="none"></audio>
 
-<!-- ============ Palace hero ============ -->
+<!-- ============ Beach hero ============ -->
 <header id="hero">
   <div class="hero-scene">
     <div class="hero-zoom">
-      <img src="assets/hero-sky.webp" alt="Rajasthani palace at sunset">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="assets/hero-beach-mobile.webp">
+        <img src="assets/hero-beach.webp" alt="Bride and groom walking on a beach at sunset, beside a flower-decked mandap">
+      </picture>
       <div class="hero-title">
         <p class="hero-pre">Shubh Vivah</p>
         <svg class="hero-orn" viewBox="0 0 340 22" aria-hidden="true">
