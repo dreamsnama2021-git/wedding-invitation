@@ -584,186 +584,6 @@
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     #petals { display: none; }
   }
-
-  /* =====================================================================
-     OPTION 2: BEACH  (body.opt-beach, switched by the button on the page)
-     The page walks from the hero's sand into the water and back to sand, ending in the sunset footer.
-     Everything here is scoped to .opt-beach, so Option 1 is untouched. Shell, starfish, palm, wave and
-     footprint drawings are made once in script and arrive as the --b-* variables.
-     ===================================================================== */
-  .beach-only { display: none; }
-  #optSwitch {
-    position: fixed; z-index: 61; display: none; gap: 4px; padding: 5px; border-radius: 40px;
-    right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    background: rgba(255,255,255,.94); box-shadow: 0 6px 22px rgba(10,40,60,.28), 0 0 0 1px rgba(1,77,148,.18);
-  }
-  body.entered #optSwitch { display: flex; }
-  #musicBtn.show ~ #optSwitch { right: calc(80px + env(safe-area-inset-right, 0px)); }
-  #optSwitch button {
-    border: 0; background: none; cursor: pointer; border-radius: 30px; padding: 9px 15px; min-height: 40px;
-    font-family: var(--f-body); font-weight: 700; font-size: 16px; line-height: 1.2; color: #2f4a5a; white-space: nowrap;
-  }
-  #optSwitch button[aria-pressed="true"] { background: #014d94; color: #fff; }
-  #optSwitch button:focus-visible { outline: 3px solid #e20564; outline-offset: 2px; }
-
-  body.opt-beach {
-    --paper: #fdf6e8; --paper-2: #f7e8cd; --ink: #12344d; --muted: #35566a;
-    --maroon: #014d94; --maroon-deep: #013a70; --gold: #dfae5c; --gold-light: #ffe9bd; --rose: #e20564; --white: #ffffff;
-    background: #f7e8cd;
-  }
-  .opt-beach .beach-only { display: block; }
-  .opt-beach section { isolation: isolate; }
-  .opt-beach .divider { width: 230px; height: 40px; background: var(--b-divider) center / contain no-repeat; margin-bottom: 34px; }
-  .opt-beach .divider > * { display: none; }
-
-  /* --- ground: sand, shallows, sea, sand, dusk; each section starts on the colour the last one ended on --- */
-  .opt-beach #hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 10%; pointer-events: none; background: linear-gradient(180deg, rgba(240,214,172,0), #f0d6ac 96%); }
-  .opt-beach .scroll-hint { z-index: 1; }
-  .opt-beach main { margin-block: -2px; }
-  .opt-beach #save   { background: var(--b-sand), linear-gradient(180deg, #f0d6ac, #f8e9cf 45%, #f3dfba); padding-bottom: clamp(120px, 14vw, 170px); }
-  .opt-beach #invite { background: linear-gradient(180deg, #d2f0ef, #e8f8f6); padding-top: clamp(50px, 6vw, 80px) !important; }
-  .opt-beach #couple { background: linear-gradient(180deg, #e8f8f6, #c9ecec); padding-top: clamp(50px, 7vw, 90px); padding-bottom: clamp(64px, 8vw, 100px); }
-  .opt-beach #couple::before, .opt-beach #couple::after { content: none; }
-  .opt-beach #family { background: linear-gradient(180deg, #c9ecec, #aee1e4); }
-  .opt-beach #events { background: linear-gradient(180deg, #aee1e4, #97d7de 40%, #b9e6e8); padding-bottom: clamp(130px, 15vw, 190px); }
-  .opt-beach #venue  { background: var(--b-sand), linear-gradient(180deg, #f3dfba, #f8e9cf); }
-  .opt-beach #rsvp   { background: var(--b-sand), linear-gradient(180deg, #f8e9cf, #f6ded2 70%, #eed9dc); }
-  .opt-beach footer  { background: linear-gradient(180deg, #eed9dc, #e3cfdc 30%); }
-
-  /* --- shoreline: three wave layers that drift at different speeds --- */
-  .opt-beach .shore { position: absolute; left: 0; right: 0; top: -92px; height: 97px; overflow: hidden; pointer-events: none; z-index: -1; }
-  .shore i { position: absolute; left: 0; bottom: 0; height: 100%; width: calc(100% + 720px); background: repeat-x 0 100% / 720px 100%; animation: drift 16s linear infinite; clip-path: inset(3px 0 0 0); }
-  .shore i:nth-child(1) { background-image: var(--b-w1); animation-duration: 23s; animation-direction: reverse; }
-  .shore i:nth-child(2) { background-image: var(--b-w2); animation-duration: 17s; }
-  .shore i:nth-child(3) { background-image: var(--b-w3); animation-duration: 29s; }
-  .shore.sand i:nth-child(1) { background-image: var(--b-s1); }
-  .shore.sand i:nth-child(2) { background-image: var(--b-s2); }
-  .shore.sand i:nth-child(3) { background-image: var(--b-s3); }
-  @keyframes drift { to { transform: translateX(-720px); } }
-
-  /* --- palm fronds leaning in from the edges --- */
-  .opt-beach .frond { position: absolute; z-index: -1; pointer-events: none; width: clamp(130px, 25vw, 380px); aspect-ratio: 400 / 300; background: var(--b-frond) center / contain no-repeat; transform-origin: 0 0; animation: sway 8s ease-in-out infinite; }
-  .frond.l { left: -14px; }
-  .opt-beach .frond.r { right: -14px; transform-origin: 50% 0; animation-name: swayR; }
-  @keyframes swayR { 0%, 100% { transform: scaleX(-1) rotate(-2deg); } 50% { transform: scaleX(-1) rotate(3deg); } }
-  @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
-
-  /* --- entrance: sheer curtains over the sunset beach --- */
-  #beachGate { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; cursor: pointer; background: #e9c9b8 url(assets/footer-beach.webp) 50% 100% / cover no-repeat; overflow: hidden; }
-  @media (max-aspect-ratio: 1/1) { #beachGate { background-image: url(assets/footer-beach-mobile.webp); } }
-  .opt-beach #gate { background: #e9c9b8; }
-  .opt-beach #gate::after { background: radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(20,50,80,.22)); }
-  .opt-beach .gate-scene, .opt-beach .gate-ext { display: none; }
-  .curtain {
-    position: absolute; top: -2%; bottom: -2%; width: 51%; transition: transform 1.9s cubic-bezier(.6,.05,.25,1);
-    background:
-      linear-gradient(180deg, rgba(150,120,95,.28), transparent 9%, transparent 80%, rgba(255,214,170,.35)),
-      repeating-linear-gradient(90deg, #fffdf9 0 calc(var(--fold) * .12), #f1e7da calc(var(--fold) * .4), #ddcdbb calc(var(--fold) * .6), #f4ebdf calc(var(--fold) * .74), #fffdf9 var(--fold));
-    --fold: 10%;
-  }
-  @media (max-aspect-ratio: 1/1) { .curtain { --fold: 20%; } }
-  .curtain.l { left: 0; transform-origin: 0 0; box-shadow: 8px 0 26px rgba(70,50,40,.28); }
-  .curtain.r { right: 0; transform-origin: 100% 0; box-shadow: -8px 0 26px rgba(70,50,40,.28); }
-  #gate.opening .curtain.l { transform: translateX(-30%) scaleX(.12) skewX(4deg); }
-  #gate.opening .curtain.r { transform: translateX(30%) scaleX(.12) skewX(-4deg); }
-  .gate-card {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(86vw, 470px); padding: 30px 22px 28px; border-radius: 28px;
-    background: rgba(255,255,255,.95); box-shadow: 0 18px 50px rgba(60,50,60,.3), inset 0 0 0 1.5px #dfae5c, inset 0 0 0 7px #fff, inset 0 0 0 8px rgba(223,174,92,.45);
-    transition: opacity .6s, scale .6s; text-align: center; color: #014d94;
-  }
-  #gate.opening .gate-card { opacity: 0; scale: .94; }
-  .gate-card .sh { display: block; width: 74px; height: 70px; margin: 0 auto 6px; background: var(--b-shell) center / contain no-repeat; }
-  .gate-card .nm { display: block; font-family: var(--f-names); font-size: clamp(34px, 10vw, 52px); line-height: 1.15; }
-  .gate-card .pk { color: #e20564; }
-  .gate-card .tap { display: inline-block; margin-top: 16px; padding: 10px 24px; border-radius: 30px; background: #014d94; color: #fff; font-family: var(--f-body); font-weight: 700; font-size: 18px; animation: hintPulse 2.4s ease-in-out infinite; }
-  #beachGate:focus-visible .tap { outline: 3px solid #e20564; outline-offset: 3px; }
-
-  /* --- save the dates: brush the sand away --- */
-  .opt-beach .save-card { border-radius: 22px; box-shadow: 0 18px 40px rgba(110,75,30,.2); }
-  .opt-beach .save-card::before { border-radius: 15px; border: 1.5px dashed rgba(1,77,148,.28); }
-  .opt-beach .save-card::after { content: ""; position: absolute; right: -14px; top: -18px; width: 58px; height: 58px; background: var(--b-star) center / contain no-repeat; rotate: 14deg; filter: drop-shadow(0 4px 5px rgba(110,75,30,.3)); }
-  .opt-beach .save-card:nth-child(2)::after { background-image: var(--b-shell); right: auto; left: -14px; rotate: -18deg; }
-  .opt-beach .scratch-reveal .themes { display: none; }   /* themes are shown in Option 1 only */
-  .opt-beach .scratch { border: 0; border-radius: 16px; background: linear-gradient(180deg, #e4f7f6, #b5e4e7); }
-
-  /* --- countdown in scallop shells --- */
-  .opt-beach .countdown { gap: clamp(6px, 2vw, 26px); margin-bottom: 34px; }
-  .opt-beach .cd-tile { aspect-ratio: 232 / 186; background: var(--b-shell) center / contain no-repeat; filter: drop-shadow(0 8px 10px rgba(20,90,110,.2)); }
-  .opt-beach .cd-tile img { display: none; }
-  .opt-beach .cd-tile b { left: 50%; top: 45%; font-size: 29cqw; background: none; color: #014d94; -webkit-text-fill-color: #014d94; filter: none; text-shadow: 0 0 6px #fff, 0 0 12px #fff; }
-  .opt-beach .cd-tile b.long { font-size: 24cqw; }
-  .opt-beach .cd-tile .lbl { width: auto; height: auto; clip: auto; overflow: visible; left: 50%; top: 100%; transform: translateX(-50%); font-weight: 700; font-size: clamp(15px, 1.6vw, 20px); line-height: 1.6; color: var(--ink); }
-
-  /* --- the couple behind beach-house shutters --- */
-  .opt-beach .jharokha { border-color: #fff; background: #dff3f3; box-shadow: 0 0 0 4px var(--wood), 0 0 0 8px #fff, 0 20px 36px rgba(10,80,100,.26); }
-  .opt-beach .jharokha.saffron { --wood: #3b8fc4; }
-  .opt-beach .jharokha.royal { --wood: #ea6f9f; }
-  .opt-beach .jdoor { background: repeating-linear-gradient(180deg, rgba(255,255,255,.34) 0 2px, transparent 2px 9px, rgba(0,20,50,.3) 9px 12px), var(--wood); box-shadow: inset 0 0 0 9px var(--wood), inset 0 0 0 10px rgba(0,20,50,.2); }
-
-  /* --- families --- */
-  .opt-beach .family-card { border: 0; border-radius: 26px; box-shadow: 0 16px 34px rgba(10,80,100,.18); padding: 40px 22px 74px; position: relative; overflow: hidden; }
-  .opt-beach .family-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: var(--c); -webkit-mask: var(--b-mask) 50% 0 / 360px 100% repeat-x; mask: var(--b-mask) 50% 0 / 360px 100% repeat-x; clip-path: inset(3px 0 0 0); }
-  .opt-beach .family-card.emerald { --c: #3b8fc4; }
-  .opt-beach .family-card.rose { --c: #ea6f9f; }
-
-  /* --- events: cards hung from driftwood, footprints down the middle, starfish on the way --- */
-  .opt-beach .timeline::before { border: 0; width: 60px; margin-left: -30px; background: var(--b-feet) 50% 0 / 60px 124px repeat-y; }
-  .opt-beach .ev-node { width: 46px; height: 46px; margin-top: 106px; border-radius: 0; box-shadow: none; background: var(--b-star) center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(10,70,90,.3)); }
-  .opt-beach .ev:nth-child(1) { --c: #014d94; } .opt-beach .ev:nth-child(2) { --c: #a86000; } .opt-beach .ev:nth-child(3) { --c: #cf0559; }
-  .opt-beach .ev:nth-child(4) { --c: #0a7580; } .opt-beach .ev:nth-child(5) { --c: #56408f; }
-  .opt-beach .rod { height: 18px; background: linear-gradient(180deg, #e2cdae, #b7976f 55%, #96764f); border-radius: 9px 14px 8px 12px; }
-  .opt-beach .rod::before, .opt-beach .rod::after { width: 16px; height: 16px; top: 1px; background: radial-gradient(circle at 40% 40%, #f0dfc3, #b7976f 60%, #8d6d47); }
-  .opt-beach .rod::before { left: -7px; } .opt-beach .rod::after { right: -7px; }
-  .opt-beach .paper + .rod { display: none; }
-  .opt-beach .scroll::before { background:
-      linear-gradient(to top left, transparent calc(50% - 1.2px), #a3835a calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)) left / 50% 100% no-repeat,
-      linear-gradient(to top right, transparent calc(50% - 1.2px), #a3835a calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)) right / 50% 100% no-repeat; }
-  .opt-beach .tassel { display: none; }
-  .opt-beach .paper { position: relative; z-index: 0; overflow: hidden; background: #fff; color: var(--ink); border-radius: 0 0 26px 26px; box-shadow: 0 18px 34px rgba(5,70,90,.26); padding: 22px 20px 28px; }
-  .opt-beach .paper::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 172px; background: linear-gradient(180deg, rgba(255,255,255,.14), transparent), var(--c); -webkit-mask: var(--b-maskdown) 50% 0 / 300px 100% repeat-x; mask: var(--b-maskdown) 50% 0 / 300px 100% repeat-x; }
-  .opt-beach .paper .when { color: #fff; font-size: 20px; margin-bottom: 46px; }
-  .opt-beach .paper h3 { color: var(--c); letter-spacing: .1em; }
-  .opt-beach .paper .sub { color: var(--ink); font-size: 27px; }
-  .opt-beach .paper .slot, .opt-beach .paper .theme { color: var(--ink); }
-  .opt-beach .paper .slot span { opacity: 1; }
-  .opt-beach .paper .part + .part { border-top: 1.5px dashed rgba(1,77,148,.3); }
-  .opt-beach .ev-map { color: var(--c); border-color: var(--c); }
-
-  /* --- venue: a stretch of sea with a rope edge --- */
-  .opt-beach .venue-card { border: 0; border-radius: 28px; overflow: hidden; color: #fff; background: linear-gradient(170deg, #014d94, #0b7fa6 62%, #23a9b5); box-shadow: 0 22px 44px rgba(1,60,110,.3); padding-bottom: clamp(56px, 7vw, 78px); }
-  .opt-beach .venue-card::before { inset: auto 0 0 0; height: 46px; border: 0; border-radius: 0; background: #fff; opacity: .28; -webkit-mask: var(--b-mask) 0 0 / 420px 100% repeat-x; mask: var(--b-mask) 0 0 / 420px 100% repeat-x; clip-path: inset(3px 0 0 0); }
-  .opt-beach .venue-info h3 { color: #fff; }
-  .opt-beach .venue-map { border: 5px solid #fff; border-radius: 18px; }
-  .opt-beach .venue-card .btn-gold { background: #fff; color: #014d94; }
-
-  /* --- RSVP: a postcard with an airmail edge --- */
-  .opt-beach .rsvp-card { position: relative; border: 0; border-radius: 16px; padding: 44px clamp(26px, 6vw, 44px); box-shadow: 0 22px 44px rgba(110,75,30,.24);
-    background: linear-gradient(#fffdf9, #fffdf9) 0 0 / 100% 100% content-box no-repeat, linear-gradient(#fffdf9, #fffdf9) center / calc(100% - 24px) calc(100% - 24px) no-repeat,
-      repeating-linear-gradient(-45deg, #014d94 0 16px, #fffdf9 16px 30px, #e20564 30px 46px, #fffdf9 46px 60px); }
-  .opt-beach .rsvp input[type=text], .opt-beach .rsvp input[type=number], .opt-beach .rsvp textarea { border-color: #7fb7c9; background: #f6fcfc; }
-  .opt-beach .rsvp input:focus, .opt-beach .rsvp textarea:focus { outline-color: #014d94; }
-  .opt-beach .choice span { border-color: #7fb7c9; }
-  .opt-beach .choice input:checked + span { background: #014d94; color: #fff; border-color: #014d94; }
-  .opt-beach .rsvp .btn-gold { background: #e20564; color: #fff; }
-
-  /* --- drifting frangipani petals --- */
-  .opt-beach .petal { background: radial-gradient(ellipse at 30% 70%, #ffd766, #fffdf6 45%, #fff); box-shadow: 0 1px 2px rgba(60,60,80,.18); }
-  .opt-beach .petal.marigold { width: 12px; height: 15px; border-radius: 150% 0 150% 0; background: radial-gradient(ellipse at 30% 70%, #ffe1a6, #f79abb 60%, #f27aa5); }
-
-  @media (max-width: 720px) {
-    .opt-beach #save { padding-top: 90px; }
-    .opt-beach .shore { height: 69px; top: -64px; }
-    .shore i { width: calc(100% + 480px); background-size: 480px 100%; animation-name: driftS; }
-    /* top centre on phones: over open sky on the first screen, and never over the form's send button */
-    #optSwitch, #musicBtn.show ~ #optSwitch { right: auto; bottom: auto; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); padding: 3px; }
-    #optSwitch button { padding: 6px 14px; font-size: 15px; min-height: 36px; }
-    .opt-beach #venue .frond, .opt-beach #rsvp .frond { width: 100px; }
-    .opt-beach .cd-tile { width: 21.5vw; }
-    .opt-beach .paper + .rod { display: none; }
-    .opt-beach .save-card::after { right: -6px; }
-    .opt-beach .save-card:nth-child(2)::after { left: -6px; }
-  }
-  @keyframes driftS { to { transform: translateX(-480px); } }
 </style>
 </head>
 <body>
@@ -784,11 +604,6 @@
     <p class="gate-names" id="gateNames">Dr. Aniket &amp; Dr. Monalisa</p>
     <p class="gate-hint">Tap the door to open</p>
   </div>
-  <!-- Option 2 (beach): curtains instead of the door -->
-  <button class="beach-only" id="beachGate" aria-label="Open the invitation">
-    <span class="curtain l"></span><span class="curtain r"></span>
-    <span class="gate-card"><span class="sh"></span><span class="nm" id="bgGroom"></span><span class="nm pk">&amp; <span id="bgBride"></span></span><span class="tap">Tap to open</span></span>
-  </button>
 </div>
 
 
@@ -797,7 +612,6 @@
 <div id="petals" aria-hidden="true"></div>
 <button id="musicBtn" aria-label="Music on or off">♪</button>
 <audio id="bgMusic" loop preload="none"></audio>
-<div id="optSwitch" role="group" aria-label="Design option"><button type="button" data-opt="1" aria-pressed="true">Option 1</button><button type="button" data-opt="2" aria-pressed="false">Option 2</button></div>
 
 <!-- ============ Beach hero ============ -->
 <header id="hero">
@@ -831,7 +645,6 @@
 <main>
   <!-- Save the dates: one scratch card per day (date on top, event underneath the foil) -->
   <section id="save">
-    <span class="beach-only frond l" style="top:0" aria-hidden="true"></span><span class="beach-only frond r" style="top:0" aria-hidden="true"></span>
     <div class="wrap center">
       <div class="reveal">
         <p class="eyebrow">Save the dates</p>
@@ -844,7 +657,6 @@
 
   <!-- Invitation + countdown -->
   <section id="invite" style="padding-top:0">
-    <div class="beach-only shore" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap center reveal">
       <canvas class="invite-mandala" width="300" height="300" aria-hidden="true"></canvas>
       <img class="invite-baraat" src="assets/baraat.webp" alt="Baraat procession with the bride in a doli and the groom on a horse" loading="lazy">
@@ -911,8 +723,6 @@
 
   <!-- Venue -->
   <section id="venue">
-    <div class="beach-only shore sand" aria-hidden="true"><i></i><i></i><i></i></div>
-    <span class="beach-only frond r" style="top:30px" aria-hidden="true"></span>
     <div class="wrap center">
       <div class="reveal">
         <p class="eyebrow">Where hearts unite</p>
@@ -933,7 +743,6 @@
 
   <!-- RSVP -->
   <section id="rsvp">
-    <span class="beach-only frond l" style="top:30px" aria-hidden="true"></span>
     <div class="wrap center">
       <div class="reveal">
         <p class="eyebrow">Kindly respond</p>
@@ -1022,7 +831,6 @@ const CONFIG = {
   whatsapp: "919999999999",             // country code ke saath, bina + ke
   hashtag: "#ROSHOGOLLAFOUNDHERPURANPOLI",
   music: "",                           // e.g. "music/shehnai.mp3"
-  option: 1,                           // page kis design se khule: 1 = abhi wala, 2 = beach (button se badal sakte hain)
   theme: "sage"                         // "royal" = Maroon & Gold, "sage" = Sage Green + Champagne Gold
 };
 /* ========================================================= */
@@ -1176,8 +984,6 @@ mandalaImg.src = 'assets/mandala.webp';
 
 /* ---------- Fill content ---------- */
 $('gateNames').textContent = `${gName} & ${bName}`;
-$('bgGroom').textContent = gName;
-$('bgBride').textContent = bName;
 $('heroGroom').textContent = gName.toUpperCase();
 $('heroBride').textContent = bName.toUpperCase();
 $('inviteLead').innerHTML = $('inviteLead').textContent.split(' ').map((w, i) => `<span class="w" style="--i:${(.3 + i * .12).toFixed(2)}s">${esc(w)}</span>`).join(' ');
@@ -1253,7 +1059,7 @@ function openGate() {
   }, 2100);
   setTimeout(() => { gate.hidden = true; }, 3200);
 }
-$('doorway').onclick = $('beachGate').onclick = openGate;
+$('doorway').onclick = openGate;
 
 /* ---------- Petals ---------- */
 function petal() {
@@ -1318,7 +1124,6 @@ const scratchers = [...$('saveGrid').querySelectorAll('canvas')].map((sc, i) => 
     sc.width = r.width * dpr; sc.height = r.height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
-    if (document.body.classList.contains('opt-beach')) { paintSand(r); return; }
     const g = ctx.createLinearGradient(0, 0, r.width, r.height);
     const stops = SAGE ? ['#6f876d', '#c9b27a', '#526B52'] : ['#f08a24', '#e0a040', '#c4602f'];
     g.addColorStop(0, stops[0]); g.addColorStop(.5, stops[1]); g.addColorStop(1, stops[2]);
@@ -1332,19 +1137,6 @@ const scratchers = [...$('saveGrid').querySelectorAll('canvas')].map((sc, i) => 
     ctx.fillStyle = '#fff8e6'; ctx.textAlign = 'center';
     ctx.font = '700 20px Cinzel, serif'; ctx.fillText('SCRATCH HERE', r.width / 2, r.height / 2 + 4);
     ctx.font = '30px "Great Vibes", cursive'; ctx.fillText(saveCards[i].cover, r.width / 2, r.height / 2 + 42);
-  }
-  function paintSand(r) {   // Option 2: wet sand with the words drawn into it
-    const g = ctx.createLinearGradient(0, 0, 0, r.height);
-    g.addColorStop(0, '#f0d3a2'); g.addColorStop(.6, '#e3bd84'); g.addColorStop(1, '#cfa169');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
-    for (let k = 0; k < 2600; k++) {
-      ctx.fillStyle = k % 2 ? 'rgba(120,78,30,.22)' : 'rgba(255,246,222,.5)';
-      ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 1.3, 1.3);
-    }
-    ctx.textAlign = 'center';
-    const carve = (t, font, y) => { ctx.font = font; ctx.fillStyle = 'rgba(255,248,228,.9)'; ctx.fillText(t, r.width / 2 + 1, y + 1.5); ctx.fillStyle = '#6b430f'; ctx.fillText(t, r.width / 2, y); };
-    carve('Ret hatayein', '700 25px "Cormorant Garamond", serif', r.height / 2 - 6);
-    carve(saveCards[i].cover, '32px "Great Vibes", cursive', r.height / 2 + 38);
   }
   function reveal() {
     if (scratched) return;
@@ -1375,95 +1167,6 @@ const paintScratches = () => scratchers.forEach(c => c.paint());
 paintScratches();
 if (document.fonts) document.fonts.ready.then(paintScratches);
 let rsT; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(paintScratches, 200); });
-
-/* ---------- Option 2 (beach): drawings, made once and handed to the CSS as --b-* variables ---------- */
-(function beachArt() {
-  const set = (k, svg) => document.documentElement.style.setProperty('--b-' + k, `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
-  const svg = (w, h, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" ${extra}>${body}</svg>`;
-  const f = n => n.toFixed(1);
-
-  // scallop shell: a fan of nine ribs from one hinge
-  const LOBES = 9, HX = 100, HY = 166, SPAN = 150;
-  const at = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [HX + Math.cos(a) * r, HY + Math.sin(a) * r]; };
-  const radius = deg => 146 - Math.abs(deg) * .52;
-  let edge = '', ribs = '', shade = '';
-  for (let i = 0; i <= LOBES; i++) {
-    const d = -SPAN / 2 + SPAN / LOBES * i, [x, y] = at(d, radius(d));
-    if (!i) edge = `M${HX - 10} ${HY} L${f(x)} ${f(y)}`;
-    else { const m = d - SPAN / LOBES / 2, [cx, cy] = at(m, radius(m) + 21); edge += ` Q${f(cx)} ${f(cy)} ${f(x)} ${f(y)}`;
-      const [mx, my] = at(m, radius(m) - 6); shade += `M${HX} ${HY - 8} L${f(mx)} ${f(my)} `; }
-    if (i && i < LOBES) ribs += `M${HX} ${HY - 6} L${f(x)} ${f(y)} `;
-  }
-  const shell = `<defs><radialGradient id="s" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#f3a98f"/><stop offset=".32" stop-color="#fbd3c0"/><stop offset=".72" stop-color="#fff3e8"/><stop offset="1" stop-color="#fbd9c8"/></radialGradient></defs>
-    <path d="M76 158 L62 178 Q100 190 138 178 L124 158Z" fill="#f6bfa6" stroke="#d98f73" stroke-width="2" stroke-linejoin="round"/>
-    <path d="${edge} L${HX + 10} ${HY}Z" fill="url(#s)" stroke="#d98f73" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="${shade}" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/><path d="${ribs}" stroke="#e3a48b" stroke-width="1.8" fill="none"/>`;
-  set('shell', svg(232, 186, `<g transform="translate(16 0)">${shell}</g>`));
-  set('divider', svg(230, 40, `<g fill="none" stroke-linecap="round" stroke-width="2.4"><path d="M4 22 q9 -10 18 0 t18 0 t18 0 t18 0" stroke="#2b9fb3"/><path d="M154 22 q9 -10 18 0 t18 0 t18 0 t18 0" stroke="#2b9fb3"/></g><svg x="94" y="0" width="42" height="40" viewBox="-16 0 232 186">${shell}</svg>`));
-
-  // starfish: five soft arms with a dotted ridge
-  let star = '', dots = '';
-  for (let i = 0; i < 5; i++) {
-    const p = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [60 + Math.cos(a) * r, 62 + Math.sin(a) * r]; };
-    const a = i * 72, tip1 = p(a - 6, 54), tip2 = p(a + 6, 54), tip = p(a, 60), dip = p(a + 36, 21), c1 = p(a + 14, 32), c2 = p(a + 58, 32);
-    star += (i ? '' : `M${f(tip1[0])} ${f(tip1[1])} `) + `Q${f(tip[0])} ${f(tip[1])} ${f(tip2[0])} ${f(tip2[1])} Q${f(c1[0])} ${f(c1[1])} ${f(dip[0])} ${f(dip[1])} `;
-    const n = p(a + 66, 54); star += `Q${f(c2[0])} ${f(c2[1])} ${f(n[0])} ${f(n[1])} `;
-    for (let r = 8; r < 52; r += 8) { const q = p(a, r); dots += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(3 - r * .035)}"/>`; }
-  }
-  set('star', svg(120, 120, `<path d="${star}Z" fill="#f0a067" stroke="#c9713a" stroke-width="2.4" stroke-linejoin="round"/><g fill="#ffe3c4">${dots}</g>`));
-
-  // palm frond: leaflets along a drooping stem, longest in the middle
-  const stem = t => [400 * .9 * t, 300 * (.04 + .16 * t + .5 * t * t)];
-  let leaves = '';
-  for (let i = 0; i < 44; i++) {
-    const t = .1 + .9 * i / 43, [x, y] = stem(t), [x2, y2] = stem(Math.min(1, t + .01) + .001), dir = Math.atan2(y2 - y, x2 - x);
-    const len = 38 + 104 * Math.sin(Math.PI * Math.min(1, .16 + t * .8));
-    [-1, 1].forEach(s => {
-      const a = dir + s * (1.02 - .5 * t), L = len * (s < 0 ? .62 : 1), ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L + L * .2;
-      const nx = -Math.sin(a) * 5.5, ny = Math.cos(a) * 5.5, mx = x + Math.cos(a) * L * .45, my = y + Math.sin(a) * L * .45;
-      leaves += `<path d="M${f(x)} ${f(y)} Q${f(mx + nx)} ${f(my + ny)} ${f(ex)} ${f(ey)} Q${f(mx - nx)} ${f(my - ny)} ${f(x)} ${f(y)}Z" fill="${['#4f9a3d', '#3b8436', '#6bb04a', '#2f7432'][(i * 3 + (s > 0 ? 1 : 0)) % 4]}"/>`;
-    });
-  }
-  const mid = stem(.5), tipP = stem(1);
-  set('frond', svg(400, 300, `${leaves}<path d="M0 12 Q${f(mid[0] - 10)} ${f(mid[1] - 26)} ${f(tipP[0])} ${f(tipP[1])}" fill="none" stroke="#9db54e" stroke-width="4" stroke-linecap="round"/>`));
-
-  // waves: one tile, three phases
-  const wave = (col, y, amp, op = 1) => svg(720, 100, `<path d="M0 ${y} C90 ${y - amp} 150 ${y - amp} 240 ${y} S390 ${y + amp * .8} 480 ${y} S630 ${y - amp * .9} 720 ${y} V100 H0Z" fill="${col}" opacity="${op}"/>`, 'preserveAspectRatio="none"');
-  set('w1', wave('#8fd6da', 34, 26, .75)); set('w2', wave('#ffffff', 50, 24, .9)); set('w3', wave('#d2f0ef', 62, 24));
-  set('s1', wave('#e2f6f5', 34, 26, .8)); set('s2', wave('#ffffff', 48, 24, .95)); set('s3', wave('#f3dfba', 62, 24));
-  set('mask', svg(360, 46, '<path d="M0 18 C60 -4 120 -4 180 18 S300 40 360 18 V46 H0Z"/>', 'preserveAspectRatio="none"'));
-  set('maskdown', svg(300, 172, '<path d="M0 0 H300 V156 C250 174 200 174 150 156 S50 138 0 156Z"/>', 'preserveAspectRatio="none"'));
-
-  // footprints, left then right
-  const foot = (x, y, m, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${m} 1)"><path d="M-8 -8 C-9 0 -6 6 -6.500 13 C-6 22 6 22 6.500 13 C6 6 10 0 9 -7 C8 -13 -6 -14 -8 -8Z"/><circle cx="-6" cy="-17" r="3.400"/><circle cx="0" cy="-18.500" r="2.300"/><circle cx="4.600" cy="-17.500" r="2"/><circle cx="8.500" cy="-15.200" r="1.800"/><circle cx="11.300" cy="-12" r="1.500"/></g>`;
-  set('feet', svg(60, 124, `<g fill="#014d94" opacity=".3">${foot(15, 34, 1, 172)}${foot(45, 94, -1, 188)}</g>`));
-
-  // sand grain: random specks tile without a seam
-  const c = document.createElement('canvas'); c.width = c.height = 220;
-  const x = c.getContext('2d');
-  for (let i = 0; i < 1500; i++) { x.fillStyle = Math.random() < .55 ? 'rgba(150,105,50,.17)' : 'rgba(255,255,255,.4)'; x.fillRect(Math.random() * 219, Math.random() * 219, 1.2, 1.2); }
-  document.documentElement.style.setProperty('--b-sand', `url(${c.toDataURL()})`);
-})();
-
-/* ---------- Option button: 1 = the original design, 2 = beach ---------- */
-function setOption(n, remember) {
-  // keep the reader on the same section, since the two designs have different heights
-  const mid = innerHeight / 2, here = [...document.querySelectorAll('header, main > section, footer')].find(s => s.getBoundingClientRect().bottom > mid);
-  const box = here && here.getBoundingClientRect(), part = box ? (mid - box.top) / box.height : 0;
-  document.body.classList.toggle('opt-beach', n === 2);
-  document.querySelectorAll('#optSwitch button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.opt === n)));
-  if (!remember) return;
-  try { localStorage.setItem('inviteOption', n); } catch (e) {}
-  try { const u = new URL(location.href); if (u.searchParams.has('option')) { u.searchParams.set('option', n); history.replaceState(null, '', u); } } catch (e) {}
-  paintScratches();
-  if (here) { const b = here.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, scrollY + b.top + b.height * part - mid), behavior: 'instant' }); }
-}
-document.querySelectorAll('#optSwitch button').forEach(b => { b.onclick = () => setOption(+b.dataset.opt, true); });
-{ // link mein ?option=2 ho to wahi khulega; warna pichhli pasand; warna CONFIG.option
-  let saved = null; try { saved = localStorage.getItem('inviteOption'); } catch (e) {}
-  const want = +(new URLSearchParams(location.search).get('option') || saved || CONFIG.option);
-  setOption(want === 2 ? 2 : 1, false);
-}
 
 /* ---------- Jharokha doors ---------- */
 document.querySelectorAll('.jharokha').forEach(j => {
