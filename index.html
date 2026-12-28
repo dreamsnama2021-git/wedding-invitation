@@ -364,7 +364,7 @@
   .ev-tag { grid-column: 3; grid-row: 1; display: flex; gap: 14px; align-items: flex-start; padding: 0 10px; }
   .ev.right .ev-scroll-wrap { grid-column: 3; }
   .ev.right .ev-tag { grid-column: 1; justify-self: end; flex-direction: row-reverse; text-align: right; }
-  .scroll { position: relative; width: min(100%, 300px); transform-origin: 50% -52px; animation: swing 4.5s ease-in-out infinite; animation-delay: var(--d); }
+  .scroll { position: relative; width: min(100%, 330px); transform-origin: 50% -52px; animation: swing 4.5s ease-in-out infinite; animation-delay: var(--d); }
   .scroll::before {
     content: ""; position: absolute; left: 18%; right: 18%; top: -52px; height: 52px;
     background:
@@ -382,11 +382,13 @@
     box-shadow: inset 0 0 0 8px #7a1424, inset 0 0 0 9.5px var(--gold), inset 0 0 40px rgba(0,0,0,.35);
     color: var(--gold-light); text-align: center; padding: 26px 22px 28px; margin: 0 2%;
   }
+  .paper { font-variant-numeric: lining-nums; }   /* 12, 1:30 at full height */
   .ev-icon { width: 46px; height: 46px; margin: 0 auto 4px; display: block; }
-  .ev-icon-img { width: 92px; height: 82px; object-fit: contain; margin: 0 auto 6px; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
-  .paper h3 { font-family: var(--f-caps); font-weight: 700; font-size: 26px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); }
-  .paper .sub { font-family: var(--f-script); font-size: 24px; color: #ffd9a0; line-height: 1.2; margin-bottom: 8px; }
-  .paper .when { font-weight: 700; font-size: 18px; color: var(--white); }
+  .ev-icon-img[src*="reception"] { height: 128px; }   /* tall picture */
+  .ev-icon-img { width: 104px; height: 92px; object-fit: contain; margin: 0 auto 6px; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
+  .paper h3 { font-family: var(--f-caps); font-weight: 700; font-size: 24px; line-height: 1.25; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-light); }
+  .paper .sub { font-family: var(--f-names); font-size: 25px; color: #ffd9a0; line-height: 1.3; word-spacing: .08em; margin: 2px 0 8px; text-wrap: balance; }
+  .paper .when { font-weight: 700; font-size: 20px; color: var(--white); }
   .paper .where { font-size: 16px; line-height: 1.45; opacity: .92; margin-top: 4px; }
   .paper .where b { font-weight: 700; }
   .paper .addr-line { font-size: 14px; opacity: .85; text-wrap: balance; }
@@ -394,9 +396,16 @@
   .paper .part + .part { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(246,217,138,.45); }
   .paper .when + .part { margin-top: 6px; }
   .paper .slot { font-size: 18px; line-height: 1.35; color: var(--white); }
-  .paper .slot span { display: block; font-size: 16px; opacity: .92; margin-top: 8px; }
-  .paper .slot b { font-size: 19px; }
-  .paper .theme { font-size: 16px; line-height: 1.35; margin-top: 8px; color: var(--gold-light); }
+  .paper .slot span { display: block; font-size: 18px; opacity: 1; margin-top: 8px; }
+  .paper .slot b { font-size: 21px; }
+  .paper .theme { font-size: 18px; line-height: 1.35; margin-top: 8px; color: var(--gold-light); }
+  @media (max-width: 1000px) {   /* phones and tablets: whole rod on screen, each line in one row */
+    .scroll { width: min(300px, 80vw); }
+    .paper { padding-left: 16px; padding-right: 16px; }
+    .paper h3 { font-size: min(24px, 7vw); }
+    .paper .sub { font-size: min(23px, 6.1vw); }
+    .paper .theme { font-size: min(18px, 5.2vw); }
+  }
   .tassel { display: block; width: 8px; height: 30px; margin: 0 auto; background: linear-gradient(90deg, #a8792c, #f6d98a, #a8792c); border-radius: 2px 2px 6px 6px; }
   .lantern {
     position: relative; flex: none; width: 26px; height: 40px; margin-top: 90px;
@@ -918,7 +927,7 @@ const MEHNDI_SVG = `<svg class="ev-icon-img" viewBox="0 0 110 100" aria-hidden="
   </g>
   <g fill="#7a2e0c"><circle cx="57" cy="66" r="1.500"/><circle cx="48" cy="57" r="1.300"/><circle cx="66" cy="57" r="1.300"/><circle cx="48" cy="75" r="1.300"/><circle cx="66" cy="75" r="1.300"/></g>
 </svg>`;
-const ICON_IMG = { ring: 'ring', sangeet: 'sangeet', 'haldi-groom': 'haldi-groom', 'haldi-bride': 'haldi-bride', haldi: 'haldi-groom', wedding: 'wedding', reception: 'reception' };
+const ICON_IMG = { ring: 'ring', sangeet: 'sangeet', 'haldi-groom': 'haldi-groom', 'haldi-bride': 'haldi-bride', haldi: 'haldi-groom', wedding: 'wedding', reception: 'reception-couple' };
 const ICONS = {
   haldi: '<path d="M8 24 H40 Q38 38 24 38 Q10 38 8 24Z"/><path d="M10 24 Q24 17 38 24" fill="#f4c430"/><circle cx="18" cy="14" r="1.6"/><circle cx="28" cy="11" r="1.6"/><circle cx="34" cy="16" r="1.6"/>',
   sangeet: '<ellipse cx="12" cy="24" rx="4" ry="10"/><ellipse cx="36" cy="24" rx="4" ry="10"/><path d="M12 14 H36 M12 34 H36 M12 14 L20 34 L28 14 L36 34"/>',
