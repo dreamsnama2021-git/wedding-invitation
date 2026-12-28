@@ -452,30 +452,30 @@
   .rsvp .btn-gold { text-align: center; margin-top: 6px; background: linear-gradient(135deg, #a3192b, var(--maroon)); color: var(--gold-light); }
   .wa-note { font-size: 15px; color: var(--muted); text-align: center; }
 
-  /* Footer: lakeside palace at sunset (assets/footer.webp); the farewell text sits in its empty sky,
-     and the photo's top edge fades into the page */
+  /* Footer: beach at sunset, always shown at full width along the bottom so both lanterns stay in view;
+     its top edge fades into the page and the farewell text sits above the horizon */
   footer {
     position: relative; z-index: 2; overflow: hidden; text-align: center;
-    min-height: max(560px, 46vw); padding-top: clamp(110px, 11vw, 220px);
+    min-height: calc(33.35vw + 150px); padding-top: 48px;
   }
-  /* phones: the portrait version of the scene; text sits in the open sky between the hanging lanterns */
+  /* phones: the portrait version of the scene; text sits in the open sky, below the flowers and palm */
   @media (max-width: 720px) {
-    footer { min-height: 0; aspect-ratio: 941 / 1672; padding-top: 64vw; }
+    footer { min-height: 0; aspect-ratio: 1024 / 1536; padding-top: 43vw; }
     .end-text { padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
-    footer .end-text .eyebrow { font-size: 22px; }
+    footer .end-text .eyebrow { font-size: 22px; color: #6b4410; }
     footer .end-names { font-size: min(7.8vw, 40px); white-space: nowrap; }
-    footer .footer-img { -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.15) 8%, rgba(0,0,0,.55) 18%, #000 32%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.15) 8%, rgba(0,0,0,.55) 18%, #000 32%); }
+    footer .footer-img { -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.3) 6%, #000 20%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.3) 6%, #000 20%); }
     #rsvp { padding-bottom: 24px; }
     .end-text .caps-sm { font-size: 12px; letter-spacing: .22em; }
     .end-text .fam { font-size: 15px; line-height: 1.4; }
   }
   .footer-img {
-    position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%); mask-image: linear-gradient(180deg, transparent, #000 18%);
+    position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 14%, #000 38%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 14%, #000 38%);
   }
   .end-text { position: relative; z-index: 1; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  .end-names { font-family: var(--f-names); font-weight: 400; font-size: clamp(54px, 11vw, 92px); color: var(--maroon); line-height: 1.1; }
-  .end-text .fam { color: var(--muted); margin-top: 6px; }
+  .end-names { font-family: var(--f-names); font-weight: 400; font-size: clamp(44px, 5.4vw, 92px); color: var(--maroon); line-height: 1.1; }
+  .end-text .fam { color: #44483c; margin-top: 6px; }
 
   /* ---------- Theme option: Sage Green + Champagne Gold (CONFIG.theme = "sage") ----------
      Background #F7F3E9 · Green #526B52 · Gold #D7BC83 */
@@ -771,8 +771,8 @@
     <p class="fam" id="endFamilies"></p>
   </div>
   <picture>
-    <source media="(max-width: 720px)" srcset="assets/footer-mobile.webp">
-    <img class="footer-img" src="assets/footer.webp" alt="Lakeside palace at sunset seen from a flower-draped terrace" loading="lazy">
+    <source media="(max-width: 720px)" srcset="assets/footer-beach-mobile.webp">
+    <img class="footer-img" src="assets/footer-beach.webp" alt="Beach at sunset with glowing lanterns, white flowers and palm leaves" loading="lazy">
   </picture>
 </footer>
 
