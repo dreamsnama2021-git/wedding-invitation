@@ -496,6 +496,9 @@
   .theme-sage .hero-names .nm { color: #014d94; text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 2px 16px rgba(255,255,255,.65); }
   .theme-sage .hero-names #heroBride, .theme-sage .hero-pre { color: #e20564; }
   .theme-sage .hero-names .amp { color: #e20564; background: none; -webkit-text-fill-color: currentColor; }
+  /* the footer repeats the hero's blue and pink */
+  .theme-sage .end-names, .theme-sage .end-text .caps-sm, .theme-sage .end-text .fam { color: #014d94; }
+  .theme-sage .end-text .eyebrow, .theme-sage .end-names .pink { color: #e20564; }
   .theme-sage .paper {
     background: linear-gradient(180deg, #5f7a5f, #3f5640);
     box-shadow: inset 0 0 0 8px #48604a, inset 0 0 0 9.5px var(--gold), inset 0 0 40px rgba(0,0,0,.25);
@@ -770,7 +773,7 @@
 <footer>
   <div class="end-text">
     <p class="eyebrow">Aapke aane se hi rangeen hogi ye shaam</p>
-    <h2 class="end-names" id="endNames">Dr. Aniket &amp; Dr. Monalisa</h2>
+    <h2 class="end-names" id="endNames"><span id="endGroom">Dr. Aniket</span> <span class="pink">&amp; <span id="endBride">Dr. Monalisa</span></span></h2>
     <p class="caps-sm" id="hashtag"></p>
     <p class="fam" id="endFamilies"></p>
   </div>
@@ -1024,7 +1027,8 @@ $('venueMapBox').innerHTML = CONFIG.venue.embedMap
   ? `<div class="venue-map"><iframe loading="lazy" title="Venue map" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(CONFIG.venue.mapQuery)}&output=embed"></iframe></div>`
   : `<a class="venue-map" href="${mapsUrl}" target="_blank" rel="noopener" aria-label="Open the venue in Google Maps">${mapSVG()}</a>`;
 $('rsvpBy').textContent = 'Kindly respond by ' + CONFIG.rsvpBy;
-$('endNames').textContent = `${gName} & ${bName}`;
+$('endGroom').textContent = gName;
+$('endBride').textContent = bName;
 $('hashtag').textContent = CONFIG.hashtag;
 $('endFamilies').textContent = `With love, ${CONFIG.groomFamily.title} & ${CONFIG.brideFamily.title}`;
 document.title = `${gName} & ${bName} | Shadi Invitation`;
