@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Tiro+Bangla&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
   /* Layout: a royal Rajasthani journey — gate → palace → pink-sandstone page framed by spinning blue mandalas → lakeside palace farewell */
   :root {
@@ -265,8 +265,13 @@
   .cd-tile b.long { font-size: 25cqw; }
   .cd-tile .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-  /* Save the date: two scratch cards (Engagement, Wedding), side by side on wide screens, stacked on phones */
-  .save-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 26px; max-width: 1000px; margin: 0 auto; }
+  /* Save the dates: three scratch cards, side by side on wide screens, stacked on tablets and phones */
+  .save-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; max-width: 520px; margin: 0 auto; }
+  @media (min-width: 940px) { .save-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 1120px; } }
+  .save-card .day-date { font-size: clamp(17px, 2vw, 20px); font-weight: 700; letter-spacing: .1em; }
+  @media (min-width: 940px) { .save-card .day-date { font-size: clamp(15.5px, 1.45vw, 20px); white-space: nowrap; } }
+  .scratch-reveal .date { font-family: var(--f-caps); font-weight: 700; color: var(--maroon); font-size: 18px; letter-spacing: .03em; white-space: nowrap; margin-top: 4px; }
+  .scratch-reveal .native { font-family: 'Tiro Devanagari Hindi', 'Tiro Bangla', serif; font-size: 18px; color: var(--rose); margin-top: 4px; }
   .save-card {
     min-width: 0; background: var(--white);
     padding: 34px clamp(18px, 5vw, 40px) 26px; border-radius: 6px;
@@ -279,7 +284,6 @@
   .scratch { position: relative; margin: 22px auto 14px; height: 220px; border-radius: 10px; overflow: hidden; background: #fffaf0; border: 1px dashed rgba(214,162,62,.8); }
   .scratch-reveal { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px; }
   .scratch-reveal .script { font-family: var(--f-script); font-size: clamp(34px, 7vw, 44px); color: var(--rose); line-height: 1.1; }
-  .scratch-reveal .date { font-family: var(--f-caps); font-weight: 700; font-size: clamp(20px, 4.4vw, 28px); letter-spacing: .12em; color: var(--maroon); }
   .scratch-reveal p { color: var(--muted); font-size: 17px; }
   .scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .9s; }
   .scratch canvas.done { opacity: 0; pointer-events: none; }
@@ -622,7 +626,7 @@
 </header>
 
 <main>
-  <!-- Save the date: Engagement + Wedding scratch cards -->
+  <!-- Save the dates: one scratch card per day (date on top, event underneath the foil) -->
   <section id="save">
     <div class="wrap center">
       <div class="reveal">
@@ -831,8 +835,6 @@ const G = CONFIG.groom, B = CONFIG.bride;
 const withTitle = (p, n) => (p.title ? p.title + ' ' : '') + n;   // "Dr. Aniket"
 const gName = withTitle(G, G.name), bName = withTitle(B, B.name);
 const wedding = new Date(CONFIG.weddingDate);
-const dateLong = wedding.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-const weekday = wedding.toLocaleDateString('en-IN', { weekday: 'long' });
 
 /* ---------- Art generators ---------- */
 function groomSVG() {
@@ -1054,29 +1056,23 @@ function tick() {
 tick(); setInterval(tick, 1000);
 
 /* ---------- Scratch cards ---------- */
-const fmtDay = iso => {
-  const d = new Date(iso);
-  return { date: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), day: d.toLocaleDateString('en-IN', { weekday: 'long' }) };
-};
-const eng = CONFIG.engagement || {};
-const engDay = eng.date ? fmtDay(eng.date) : null;
+// title = date shown above the foil; line / style / native = what the scratch reveals
 const saveCards = [
-  { title: 'Engagement', line: "We're Getting Engaged!", cover: '♥ the ring day ♥',
-    date: engDay ? engDay.date : 'Date jald hi', sub: engDay ? [engDay.day, eng.timeText, eng.venue].filter(Boolean).join(' · ') : 'Tareekh jald batayenge' },
-  { title: 'Wedding', line: "We're Getting Married!", cover: '♥ our big day ♥',
-    date: dateLong, sub: `${weekday} · ${CONFIG.weddingTimeText}` }
+  { title: '12th March 2027', cover: '♥ pehla din ♥',   line: 'Sangeet' },
+  { title: '13th March 2027', cover: '♥ doosra din ♥',  line: 'Haldi & Mehndi' },
+  { title: '14th March 2027', cover: '♥ hamara din ♥', line: 'Wedding', style: 'Marathi & Bengali', native: 'शुभ विवाह · শুভ বিবাহ' }
 ];
 $('saveGrid').innerHTML = saveCards.map((c, i) => `
   <div class="save-card reveal">
-    <p class="caps-sm">${esc(c.title)}</p>
-    <p class="note">Card ko scratch karke date dekhein</p>
+    <p class="caps-sm day-date">${esc(c.title)}</p>
+    <p class="note">Scratch karke event dekhein</p>
     <div class="scratch">
       <div class="scratch-reveal">
         <p class="script">${esc(c.line)}</p>
-        <p class="date">${esc(c.date)}</p>
-        <p>${esc(c.sub)}</p>
+        ${c.style ? `<p class="date">${esc(c.style)}</p>` : ''}
+        ${c.native ? `<p class="native">${esc(c.native)}</p>` : ''}
       </div>
-      <canvas aria-label="Scratch card hiding the ${esc(c.title.toLowerCase())} date" data-i="${i}"></canvas>
+      <canvas aria-label="Scratch card hiding the event on ${esc(c.title)}" data-i="${i}"></canvas>
     </div>
     <button class="link-btn" data-i="${i}">Bina scratch kiye dekhein</button>
   </div>`).join('');
