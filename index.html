@@ -172,24 +172,6 @@
   }
   #musicBtn.show { display: flex; }
   #musicBtn.playing { animation: spin 4s linear infinite; }
-  #musicBtn.hint { animation: songHint 2.2s ease-out infinite; }
-  @keyframes songHint { 0% { box-shadow: 0 6px 18px rgba(0,0,0,.3), 0 0 0 0 rgba(201,160,74,.75); } 70%, 100% { box-shadow: 0 6px 18px rgba(0,0,0,.3), 0 0 0 18px rgba(201,160,74,0); } }
-  @media (prefers-reduced-motion: reduce) { #musicBtn.hint { animation: none; } }
-  /* YouTube song card: YouTube asks for a visible player of at least 200 x 200, so closing the card also stops the song */
-  #songCard {
-    position: fixed; z-index: 60; width: 340px; border-radius: 14px; overflow: hidden;
-    left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));   /* left side: clear of the couple */
-    background: #2f4a34; border: 1.5px solid var(--gold); box-shadow: 0 10px 28px rgba(0,0,0,.32);
-    opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease, visibility 0s .5s;
-  }
-  #songCard.show { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .song-bar { display: flex; align-items: center; justify-content: space-between; padding-left: 14px; color: #f6e7bf; font-family: var(--f-body); font-weight: 700; font-size: 17px; line-height: 1.2; }
-  .song-bar button { width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
-  .song-bar button:focus-visible { outline: 2px solid #f6e7bf; outline-offset: -6px; }
-  .song-video { height: 200px; background: #000; }
-  .song-video iframe, .song-video > div { display: block; width: 100%; height: 100%; border: 0; }
-  .song-video a { display: flex; height: 100%; align-items: center; justify-content: center; padding: 16px; text-align: center; color: #f6e7bf; font-size: 18px; }
-  @media (max-width: 720px) { #songCard { width: 232px; left: calc(10px + env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); } }
 
   /* ---------- Hero palace ---------- */
   #hero {
@@ -637,7 +619,6 @@
 <div id="petals" aria-hidden="true"></div>
 <button id="musicBtn" aria-label="Music on or off">♪</button>
 <audio id="bgMusic" loop preload="none"></audio>
-<div id="songCard" role="region" aria-label="Song"><div class="song-bar"><span id="songName"></span><button type="button" id="songClose" aria-label="Stop the song and close">✕</button></div><div class="song-video" id="songVideo"><div id="songPlayer"></div></div></div>
 
 <!-- ============ Beach hero ============ -->
 <header id="hero">
@@ -857,7 +838,6 @@ const CONFIG = {
   whatsapp: "919999999999",             // country code ke saath, bina + ke
   hashtag: "#ROSHOGOLLAFOUNDHERPURANPOLI",
   music: "",                           // e.g. "music/shehnai.mp3"
-  youtube: { id: "4h1WFyOQv0Y", name: "Jashn-e-Bahaaraa" },   // YouTube ka gaana (Sony Music India); id khali "" = player nahi dikhega
   theme: "sage"                         // "royal" = Maroon & Gold, "sage" = Sage Green + Champagne Gold
 };
 /* ========================================================= */
@@ -1069,41 +1049,6 @@ $('musicBtn').onclick = () => {
   if (audio.paused) audio.play().then(() => $('musicBtn').classList.add('playing')).catch(() => {});
   else { audio.pause(); $('musicBtn').classList.remove('playing'); }
 };
-/* YouTube song: the player loads behind the door and starts once the page is on view.
-   Phones that block sound without a tap (mostly iPhone) show the player's own play button instead. */
-const YT_ID = !CONFIG.music && CONFIG.youtube && CONFIG.youtube.id;
-let song = null, songReady = false, songWanted = false;
-function songPlay() { songWanted = true; if (songReady) song.playVideo(); }
-function songShow(on) {
-  $('songCard').classList.toggle('show', on);
-  $('musicBtn').classList.toggle('show', !on);
-  if (on) songPlay(); else { songWanted = false; if (songReady) song.pauseVideo(); }
-}
-// computers: the song starts by itself; phones: only the ♪ button at first, so the couple's picture stays in view
-function songStart() {
-  if (!matchMedia('(max-width: 720px)').matches) return songShow(true);
-  $('musicBtn').classList.add('show', 'hint');
-}
-if (YT_ID) {
-  $('songName').textContent = '♪ ' + CONFIG.youtube.name;
-  $('songClose').onclick = () => songShow(false);
-  $('musicBtn').setAttribute('aria-label', 'Play the song');
-  $('musicBtn').onclick = () => { $('musicBtn').classList.remove('hint'); songShow(true); };
-  window.onYouTubeIframeAPIReady = () => {
-    song = new YT.Player('songPlayer', {
-      host: 'https://www.youtube-nocookie.com', videoId: YT_ID, width: '100%', height: '100%',
-      playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: YT_ID },
-      events: {
-        onReady: () => { songReady = true; if (songWanted) song.playVideo(); },
-        onError: () => { songReady = false; $('songVideo').innerHTML = `<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(YT_ID)}">Gaana YouTube par sunein</a>`; }
-      }
-    });
-  };
-  const yt = document.createElement('script');
-  yt.src = 'https://www.youtube.com/iframe_api';
-  yt.onerror = () => { $('songCard').remove(); $('musicBtn').remove(); };
-  document.head.appendChild(yt);
-}
 let opened = false;
 function openGate() {
   if (opened) return;
@@ -1117,7 +1062,6 @@ function openGate() {
     document.body.classList.remove('locked');
     document.body.classList.add('entered');
     petalBurst(50);
-    if (YT_ID && $('songCard')) songStart();
     setInterval(petal, 900);
   }, 2100);
   setTimeout(() => { gate.hidden = true; }, 3200);
