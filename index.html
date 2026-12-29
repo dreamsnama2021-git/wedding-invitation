@@ -385,6 +385,7 @@
   .paper { font-variant-numeric: lining-nums; }   /* 12, 1:30 at full height */
   .ev-icon { width: 46px; height: 46px; margin: 0 auto 4px; display: block; }
   .ev-icon-img[src*="reception"] { height: 128px; }   /* tall picture */
+  .ev-icon-img[src*="mehndi"] { width: 122px; height: 122px; }   /* detailed picture, shown a little larger */
   .ev-icon-img { width: 104px; height: 92px; object-fit: contain; margin: 0 auto 6px; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
   .paper h3 { font-family: var(--f-caps); font-weight: 700; font-size: 24px; line-height: 1.25; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-light); }
   .paper .sub { font-family: var(--f-names); font-size: 25px; color: #ffd9a0; line-height: 1.3; word-spacing: .08em; margin: 2px 0 8px; text-wrap: balance; }
@@ -922,25 +923,7 @@ function brideSVG() {
 }
 
 // golden illustrated icons for the event cards (assets/icon-*.webp); the drawn ICONS below are the fallback
-// Mehndi: a golden hand with henna, drawn to sit beside the picture icons
-const MEHNDI_SVG = `<svg class="ev-icon-img" viewBox="0 0 110 100" aria-hidden="true">
-  <defs><linearGradient id="mhG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".5" stop-color="#f0bd4e"/><stop offset="1" stop-color="#bf7f1c"/></linearGradient></defs>
-  <g fill="url(#mhG)" stroke="#8a5512" stroke-width="1.4" stroke-linejoin="round">
-    <rect x="33" y="17" width="10.5" height="42" rx="5.2" transform="rotate(-13 38 59)"/>
-    <rect x="44.5" y="7" width="10.5" height="50" rx="5.2" transform="rotate(-4 50 57)"/>
-    <rect x="56" y="8" width="10.5" height="50" rx="5.2" transform="rotate(5 61 57)"/>
-    <rect x="67" y="20" width="9.5" height="40" rx="4.7" transform="rotate(15 72 60)"/>
-    <path d="M35 50 Q33 58 29 55 L20 45 Q14 41 13 47 Q13 51 17 56 L31 74 Q38 83 40 86 V97 H70 V86 Q79 74 78 54 L74 50 Q55 44 35 50Z"/>
-  </g>
-  <g fill="none" stroke="#7a2e0c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="57" cy="66" r="4"/>
-    <path d="M57 62 q-4 -5 0 -9 q4 4 0 9 M57 70 q-4 5 0 9 q4 -4 0 -9 M53 66 q-5 -4 -9 0 q4 4 9 0 M61 66 q5 -4 9 0 q-4 4 -9 0"/>
-    <path d="M40 87 H70 M40 92 q3.7 -4 7.5 0 q3.7 4 7.5 0 q3.7 -4 7.5 0 q3.7 4 7.5 0"/>
-    <path d="M31 26 l8 -2 M32 31 l8 -2 M33.500 40 l6 6 M45 17 h9 M45 22 h9 M50 30 v11 M47 34 l3 3 l3 -3 M59 17 l9 1 M58.500 22 l9 1 M62 31 l-1 11 M59 35 l3 3 l3 -2 M75 30 l8 2 M74 35 l8 2 M19 50 l6 7"/>
-  </g>
-  <g fill="#7a2e0c"><circle cx="57" cy="66" r="1.500"/><circle cx="48" cy="57" r="1.300"/><circle cx="66" cy="57" r="1.300"/><circle cx="48" cy="75" r="1.300"/><circle cx="66" cy="75" r="1.300"/></g>
-</svg>`;
-const ICON_IMG = { ring: 'ring', sangeet: 'sangeet', 'haldi-groom': 'haldi-groom', 'haldi-bride': 'haldi-bride', haldi: 'haldi-groom', wedding: 'wedding', reception: 'reception-couple' };
+const ICON_IMG = { ring: 'ring', mehndi: 'mehndi', sangeet: 'sangeet', 'haldi-groom': 'haldi-groom', 'haldi-bride': 'haldi-bride', haldi: 'haldi-groom', wedding: 'wedding', reception: 'reception-couple' };
 const ICONS = {
   haldi: '<path d="M8 24 H40 Q38 38 24 38 Q10 38 8 24Z"/><path d="M10 24 Q24 17 38 24" fill="#f4c430"/><circle cx="18" cy="14" r="1.6"/><circle cx="28" cy="11" r="1.6"/><circle cx="34" cy="16" r="1.6"/>',
   sangeet: '<ellipse cx="12" cy="24" rx="4" ry="10"/><ellipse cx="36" cy="24" rx="4" ry="10"/><path d="M12 14 H36 M12 34 H36 M12 14 L20 34 L28 14 L36 34"/>',
@@ -1023,7 +1006,7 @@ $('timeline').innerHTML = CONFIG.events.map((e, i) => `
       <div class="scroll" style="--d:${(i * -.9).toFixed(1)}s">
         <span class="rod"></span>
         <div class="paper">
-          ${e.icon === 'mehndi' ? MEHNDI_SVG : ICON_IMG[e.icon] ? `<img class="ev-icon-img" src="assets/icon-${ICON_IMG[e.icon]}.webp" alt="" loading="lazy">` : `<svg class="ev-icon" viewBox="0 0 48 48" fill="none" stroke="#f6d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[e.icon] || ICONS.wedding}</svg>`}
+          ${ICON_IMG[e.icon] ? `<img class="ev-icon-img" src="assets/icon-${ICON_IMG[e.icon]}.webp" alt="" loading="lazy">` : `<svg class="ev-icon" viewBox="0 0 48 48" fill="none" stroke="#f6d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[e.icon] || ICONS.wedding}</svg>`}
           <p class="when">${esc(e.date)}</p>
           ${e.parts.map(p => `<div class="part">
             <h3>${esc(p.name)}</h3>
