@@ -460,6 +460,10 @@
   .choice span { display: inline-block; padding: 9px 16px; border-radius: 30px; border: 1.5px solid var(--gold); font-family: var(--f-body); font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--ink); }
   .choice input:checked + span { background: var(--maroon); color: var(--gold-light); border-color: var(--maroon); }
   .choice input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .rsvp fieldset.side { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .rsvp .side legend { padding: 0; margin-bottom: 4px; font-family: var(--f-caps); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--maroon); }
+  .rsvp-err { margin: 0; text-align: center; font-size: 17px; color: #a3192b; }
+  .rsvp-err:empty { display: none; }
   .rsvp .btn-gold { text-align: center; margin-top: 6px; background: linear-gradient(135deg, #a3192b, var(--maroon)); color: var(--gold-light); }
   .wa-note { font-size: 15px; color: var(--muted); text-align: center; }
 
@@ -760,6 +764,13 @@
             <p class="ask">Will you join us?</p>
             <p class="by" id="rsvpBy"></p>
             <form class="rsvp" id="rsvpForm">
+              <fieldset class="side">
+                <legend>Aap kiski taraf se hain?</legend>
+                <div class="choice">
+                  <label><input type="radio" id="sideGroom" name="side" value="groom" required><span>Dulhe ki taraf se</span></label>
+                  <label><input type="radio" id="sideBride" name="side" value="bride"><span>Dulhan ki taraf se</span></label>
+                </div>
+              </fieldset>
               <label for="rsvpName">Aapka naam<input type="text" id="rsvpName" name="name" placeholder="Jaise: Sunil Gupta" required></label>
               <div>
                 <p class="caps-sm" style="font-size:12px;letter-spacing:.2em;margin-bottom:6px">Kya aap aayenge?</p>
@@ -770,6 +781,7 @@
               </div>
               <label for="rsvpGuests">Kitne log<input type="number" id="rsvpGuests" name="guests" min="1" max="20" value="2"></label>
               <label for="rsvpMsg">Shubhkamnayein<textarea id="rsvpMsg" name="msg" rows="3" placeholder="Couple ke liye do shabd"></textarea></label>
+              <p class="rsvp-err" id="rsvpErr" role="alert"></p>
               <a class="btn-gold" id="waLink" target="_blank" rel="noopener">Send on WhatsApp</a>
               <p class="wa-note">Button WhatsApp mein aapka jawab taiyaar karke kholega.</p>
             </form>
@@ -835,7 +847,8 @@ const CONFIG = {
   },
   groomFamily: { title: "The Bhagat Parivar", members: ["Shri Hemant Bhagat & Smt. Santoshi Bhagat", "& the entire Bhagat Parivar"] },
   brideFamily: { title: "The Saha Parivar", members: ["Lt. Haridas Anil Saha & Smt. Madhumita Saha", "& the entire Saha Parivar"] },
-  whatsapp: "919999999999",             // country code ke saath, bina + ke
+  whatsappGroom: "919324844215",   // dulhe wale ka number: country code ke saath, bina + ke, jaise 91XXXXXXXXXX
+  whatsappBride: "919082533830",   // dulhan wale ka number
   hashtag: "#ROSHOGOLLAFOUNDHERPURANPOLI",
   music: "",                           // e.g. "music/shehnai.mp3"
   theme: "sage"                         // "royal" = Maroon & Gold, "sage" = Sage Green + Champagne Gold
@@ -1185,9 +1198,24 @@ document.querySelectorAll('.jharokha').forEach(j => {
 /* ---------- RSVP ---------- */
 function updateWa() {
   const f = new FormData($('rsvpForm'));
-  const text = `🙏 RSVP - ${gName} & ${bName} Wedding\nNaam: ${f.get('name') || '-'}\nStatus: ${f.get('attending')}\nGuests: ${f.get('guests')}\nMessage: ${f.get('msg') || '-'}`;
-  $('waLink').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text);
+  const side = f.get('side');
+  $('rsvpErr').textContent = '';
+  const text = `🙏 RSVP - ${gName} & ${bName} Wedding\nTaraf: ${side === 'groom' ? 'Dulhe ki taraf se' : side === 'bride' ? 'Dulhan ki taraf se' : '-'}\nNaam: ${f.get('name') || '-'}\nStatus: ${f.get('attending')}\nGuests: ${f.get('guests')}\nMessage: ${f.get('msg') || '-'}`;
+  $('waLink').href = 'https://wa.me/' + rsvpNumber(side) + '?text=' + encodeURIComponent(text);
 }
+/* dulhe / dulhan ki taraf ke hisaab se number */
+function rsvpNumber(side) { return side === 'groom' ? CONFIG.whatsappGroom : side === 'bride' ? CONFIG.whatsappBride : ''; }
+$('waLink').addEventListener('click', e => {
+  updateWa();
+  const f = new FormData($('rsvpForm')), side = f.get('side');
+  const err = !side ? 'Pehle chuniye: aap dulhe ki taraf se hain ya dulhan ki?'
+    : !(f.get('name') || '').trim() ? 'Kripya apna naam likhiye.'
+    : !rsvpNumber(side) ? 'WhatsApp number abhi joda nahi gaya hai.' : '';
+  if (!err) return;
+  e.preventDefault();
+  $('rsvpErr').textContent = err;
+  if (!side) $('sideGroom').focus(); else if (!(f.get('name') || '').trim()) $('rsvpName').focus();
+});
 $('rsvpForm').addEventListener('input', updateWa);
 $('rsvpForm').addEventListener('change', updateWa);
 $('rsvpForm').addEventListener('submit', e => e.preventDefault());
