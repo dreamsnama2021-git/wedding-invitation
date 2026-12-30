@@ -54,48 +54,56 @@
   /* ---------- Gate intro ---------- */
   #gate {
     position: fixed; inset: 0; z-index: 100;
-    background: #1a0d06;
+    background: #d9bba4;
     overflow: hidden; transition: opacity 1s ease;
   }
   #gate.fade { opacity: 0; pointer-events: none; }
   .gate-scene {
     position: absolute; left: 50%; top: 50%;
-    width: max(100vw, 150vh); aspect-ratio: 1536 / 1024;
+    /* size of the photo, and where the original picture starts inside it (all in photo pixels) */
+    --w: 1670; --h: 941; --ox: 0; --oy: 0;
+    width: max(100vw, 177.47vh); aspect-ratio: 1670 / 941;
     transform: translate(-50%, -50%);
-    transform-origin: 49.9% 58%;
+    transform-origin: 50.1% 54%;
     transition: transform 1.8s cubic-bezier(.7,0,.3,1);
   }
   #gate.zoom .gate-scene { transform: translate(-50%, -50%) scale(4.5); }
-  /* Screens wider than the photo (3:2): show the whole photo by height, and continue the wall on both sides
-     with mirrored copies, which meet the photo edge pixel for pixel so there is no visible seam */
-  .gate-ext { display: none; position: absolute; top: 0; height: 100%; width: 150vh; max-width: none; object-fit: cover; transform: scaleX(-1); user-select: none; }
-  .gate-ext.l { right: calc(50% + 75vh); }
-  .gate-ext.r { left: calc(50% + 75vh); }
-  @media (min-aspect-ratio: 3/2) {
-    .gate-scene { width: 150vh; }
+  /* Screens wider than the photo (16:9): show the whole photo by height, and continue the terrace on both sides
+     with matching side pictures, which meet the photo edge pixel for pixel so there is no visible seam */
+  .gate-ext { display: none; position: absolute; top: 0; height: 100%; width: 59.51vh; max-width: none; user-select: none; }
+  .gate-ext.l { right: calc(50% + 88.7vh); }
+  .gate-ext.r { left: calc(50% + 88.7vh); }
+  @media (min-aspect-ratio: 1670/941) {
+    .gate-scene { width: 177.47vh; }
     .gate-ext { display: block; }
+  }
+  /* phones and upright tablets: a taller copy of the photo (more sky and floor), so the whole flower arch fits */
+  @media (max-aspect-ratio: 39/50) {
+    .gate-scene { --w: 1092; --h: 1400; --ox: 291; --oy: -240; width: 78vh; aspect-ratio: 1092 / 1400; transform-origin: 50% 55%; }
   }
   .gate-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; user-select: none; }
   .lantern-glow {
-    position: absolute; width: 9%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+    position: absolute; left: calc((var(--x) - var(--ox)) / var(--w) * 100%); top: calc((var(--y) - var(--oy)) / var(--h) * 100%);
+    width: calc(130 / var(--w) * 100%); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle, rgba(255,214,130,.55), transparent 70%);
     transform: translate(-50%, -50%); animation: flicker 1.8s ease-in-out infinite;
   }
   @keyframes flicker { 30% { opacity: .6; } 60% { opacity: 1; } }
-  /* Door opening matches the painted door in assets/gate.webp (x 607–927, y 322–868 of 1536×1024) */
+  /* Door opening matches the wooden door in assets/gate-floral.webp (x 618–1056, y 189–816 of 1670×941) */
   .doorway {
-    position: absolute; left: 39.52%; top: 31.45%; width: 20.83%; height: 53.32%;
+    position: absolute; left: calc((618 - var(--ox)) / var(--w) * 100%); top: calc((189 - var(--oy)) / var(--h) * 100%);
+    width: calc(438 / var(--w) * 100%); height: calc(627 / var(--h) * 100%);
     border: 0; padding: 0; cursor: pointer; perspective: 1200px;
     background: radial-gradient(ellipse at 50% 65%, #fffdf5, #ffe6b0 45%, #f3b45a);
-    clip-path: polygon(0 100%, 0 20%, 2% 14.5%, 6% 10%, 12% 6.6%, 20% 4%, 30% 2.2%, 40% .9%, 50% 0, 60% .9%, 70% 2.2%, 80% 4%, 88% 6.6%, 94% 10%, 98% 14.5%, 100% 20%, 100% 100%);
+    clip-path: polygon(0 100%, 0.0% 28.1%, 0.4% 24.4%, 1.7% 20.8%, 3.8% 17.3%, 6.7% 14.1%, 10.3% 11.0%, 14.6% 8.2%, 19.6% 5.8%, 25.0% 3.8%, 30.9% 2.1%, 37.1% 1.0%, 43.5% 0.2%, 50.0% 0.0%, 56.5% 0.2%, 62.9% 1.0%, 69.1% 2.1%, 75.0% 3.8%, 80.4% 5.8%, 85.4% 8.2%, 89.7% 11.0%, 93.3% 14.1%, 96.2% 17.3%, 98.3% 20.8%, 99.6% 24.4%, 100.0% 28.1%, 100% 100%);
   }
   .leaf { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; transition: transform 1.6s cubic-bezier(.6,.05,.3,1); }
-  .leaf img { position: absolute; top: -58.98%; width: 960.15%; max-width: none; height: auto; user-select: none; }
+  .leaf img { position: absolute; top: calc((var(--oy) - 189) / 627 * 100%); width: calc(var(--w) / 219 * 100%); max-width: none; height: auto; user-select: none; }
   .leaf::after { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 1.6s; }
   .leaf.l { left: 0; transform-origin: left center; }
   .leaf.r { right: 0; transform-origin: right center; }
-  .leaf.l img { left: -379.45%; }
-  .leaf.r img { left: -479.45%; }
+  .leaf.l img { left: calc((var(--ox) - 618) / 219 * 100%); }
+  .leaf.r img { left: calc((var(--ox) - 837) / 219 * 100%); }
   .doorway:focus-visible .leaf { filter: brightness(1.35); }
   #gate.opening .leaf.l { transform: rotateY(-105deg); }
   #gate.opening .leaf.r { transform: rotateY(105deg); }
@@ -107,27 +115,27 @@
   #gate.opening .seam { opacity: 0; }
   /* Names and hint are placed on the photo itself (as % of it), so they sit at the same spot on every screen */
   .gate-names {
-    position: absolute; left: 50%; top: 79%; transform: translateX(-50%); white-space: nowrap; pointer-events: none; z-index: 1;
-    font-family: var(--f-names); font-size: clamp(28px, min(6.4vh, 9.4vw), 70px); line-height: 1.1; color: #fff6d8;
+    position: absolute; left: 50%; top: 74.6%; transform: translate(-50%, -50%); white-space: pre; text-align: center; pointer-events: none; z-index: 1;
+    font-family: var(--f-names); font-size: 6.4vh; line-height: 1.12; color: #fff6d8;   /* two lines, sized with the photo so they always stay on the wood */
     padding: 0 .6em;
     -webkit-text-stroke: .6px rgba(255,246,216,.9);
     text-shadow: 0 0 1px #2a1306, 0 1px 2px rgba(30,10,0,.95), 0 2px 6px rgba(30,10,0,.9), 0 0 18px rgba(30,10,0,.85), 0 0 28px rgba(246,217,138,.35);
   }
-  /* phones: lift the names onto the darker middle of the door */
-  @media (max-width: 720px) { .gate-names { top: 70%; font-size: min(6vh, 7.6vw); padding: 0 .3em; } }
+  @media (max-aspect-ratio: 39/50) { .gate-names { top: 67%; font-size: 5.1vh; } }
   /* soft dark glow behind the names so they read on the wooden door */
   .gate-names::before {
     content: ""; position: absolute; inset: -10% -4%; z-index: -1; border-radius: 50%;
     background: radial-gradient(closest-side, rgba(25,10,2,.72), rgba(25,10,2,.45) 55%, transparent);
   }
-  #gate::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(20,8,2,.55)); }
+  #gate::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, transparent 55%, rgba(70,35,15,.28)); }
   .gate-hint {
-    position: absolute; left: 50%; top: 87.5%; transform: translateX(-50%); z-index: 1; pointer-events: none;
+    position: absolute; left: 50%; top: 90.5%; transform: translateX(-50%); z-index: 1; pointer-events: none;
     width: max-content; padding: 8px 18px; border-radius: 30px;
     background: rgba(40,16,4,.78); border: 1px solid rgba(246,217,138,.6);
     font-family: var(--f-caps); font-size: clamp(11px, 1.5vh, 14px); letter-spacing: .28em; text-transform: uppercase;
     color: var(--gold-light); animation: hintPulse 2.4s ease-in-out infinite; text-align: center;
   }
+  @media (max-aspect-ratio: 39/50) { .gate-hint { top: 82%; } }
   @keyframes hintPulse { 50% { scale: 1.05; box-shadow: 0 0 18px rgba(246,217,138,.45); } }
   #gate.opening .gate-hint { opacity: 0; transition: opacity .4s; }
   @keyframes glow { 50% { opacity: .45; } }
@@ -602,18 +610,23 @@
 
 <!-- ============ Royal gate intro ============ -->
 <div id="gate">
-  <img class="gate-ext l" src="assets/gate.webp" alt="" aria-hidden="true">
-  <img class="gate-ext r" src="assets/gate.webp" alt="" aria-hidden="true">
+  <img class="gate-ext l" loading="lazy" src="assets/gate-floral-side-l.webp" alt="" aria-hidden="true">
+  <img class="gate-ext r" loading="lazy" src="assets/gate-floral-side-r.webp" alt="" aria-hidden="true">
   <div class="gate-scene">
-    <img class="gate-img" src="assets/gate.webp" alt="" draggable="false">
-    <span class="lantern-glow" style="left:6.4%;top:40%"></span>
-    <span class="lantern-glow" style="left:93.4%;top:40%"></span>
+    <picture><source media="(max-aspect-ratio: 39/50)" srcset="assets/gate-floral-tall.webp"><img class="gate-img" src="assets/gate-floral.webp" alt="" draggable="false"></picture>
+    <span class="lantern-glow" style="--x:111;--y:820"></span>
+    <span class="lantern-glow" style="--x:392;--y:785"></span>
+    <span class="lantern-glow" style="--x:466;--y:790"></span>
+    <span class="lantern-glow" style="--x:1205;--y:790"></span>
+    <span class="lantern-glow" style="--x:1278;--y:785"></span>
+    <span class="lantern-glow" style="--x:1556;--y:820"></span>
     <button class="doorway" id="doorway" aria-label="Open the invitation">
-      <span class="leaf l"><img src="assets/gate.webp" alt="" draggable="false"></span>
-      <span class="leaf r"><img src="assets/gate.webp" alt="" draggable="false"></span>
+      <span class="leaf l"><picture><source media="(max-aspect-ratio: 39/50)" srcset="assets/gate-floral-tall.webp"><img src="assets/gate-floral.webp" alt="" draggable="false"></picture></span>
+      <span class="leaf r"><picture><source media="(max-aspect-ratio: 39/50)" srcset="assets/gate-floral-tall.webp"><img src="assets/gate-floral.webp" alt="" draggable="false"></picture></span>
       <span class="seam"></span>
     </button>
-    <p class="gate-names" id="gateNames">Dr. Aniket &amp; Dr. Monalisa</p>
+    <p class="gate-names" id="gateNames">Dr. Aniket &amp;
+Dr. Monalisa</p>
     <p class="gate-hint">Tap the door to open</p>
   </div>
 </div>
@@ -986,7 +999,7 @@ mandalaImg.onload = () => {
 mandalaImg.src = 'assets/mandala.webp';
 
 /* ---------- Fill content ---------- */
-$('gateNames').textContent = `${gName} & ${bName}`;
+$('gateNames').textContent = `${gName} &\n${bName}`;
 $('heroGroom').textContent = gName.toUpperCase();
 $('heroBride').textContent = bName.toUpperCase();
 $('inviteLead').innerHTML = $('inviteLead').textContent.split(' ').map((w, i) => `<span class="w" style="--i:${(.3 + i * .12).toFixed(2)}s">${esc(w)}</span>`).join(' ');
