@@ -70,9 +70,9 @@
   #gate.zoom .gate-scene { transform: translate(-50%, -50%) scale(4.5); }
   /* Screens wider than the photo (16:9): show the whole photo by height, and continue the terrace on both sides
      with matching side pictures, which meet the photo edge pixel for pixel so there is no visible seam */
-  .gate-ext { display: none; position: absolute; top: 0; height: 100%; width: 59.51vh; max-width: none; user-select: none; }
-  .gate-ext.l { right: calc(50% + 88.8vh); }
-  .gate-ext.r { left: calc(50% + 88.8vh); }
+  .gate-ext { display: none; position: absolute; top: 0; height: 100%; width: calc(620 / 1672 * 100%); max-width: none; user-select: none; }
+  .gate-ext.l { right: calc(1612 / 1672 * 100%); }   /* overlaps the photo by 60px, so the palm at the edge is drawn whole */
+  .gate-ext.r { left: calc(1612 / 1672 * 100%); }
   @media (min-aspect-ratio: 1672/941) {
     .gate-scene { width: 177.68vh; }
     .gate-ext { display: block; }
@@ -610,10 +610,10 @@
 
 <!-- ============ Royal gate intro ============ -->
 <div id="gate">
-  <img class="gate-ext l" loading="lazy" src="assets/gate-floral-side-l.webp" alt="" aria-hidden="true">
-  <img class="gate-ext r" loading="lazy" src="assets/gate-floral-side-r.webp" alt="" aria-hidden="true">
   <div class="gate-scene">
     <picture><source media="(max-aspect-ratio: 39/50)" srcset="assets/gate-floral-tall.webp"><img class="gate-img" src="assets/gate-floral.webp" alt="" draggable="false"></picture>
+    <img class="gate-ext l" loading="lazy" src="assets/gate-floral-side-l.webp" alt="" aria-hidden="true">
+    <img class="gate-ext r" loading="lazy" src="assets/gate-floral-side-r.webp" alt="" aria-hidden="true">
     <span class="lantern-glow" style="--x:122;--y:815"></span>
     <span class="lantern-glow" style="--x:393;--y:770"></span>
     <span class="lantern-glow" style="--x:467;--y:785"></span>
