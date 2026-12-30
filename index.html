@@ -1183,7 +1183,7 @@ function updateWa() {
   const f = new FormData($('rsvpForm'));
   const side = f.get('side');
   $('rsvpErr').textContent = '';
-  const text = `🙏 RSVP - ${gName} & ${bName} Wedding\nTaraf: ${side === 'groom' ? 'Dulhe ki taraf se' : side === 'bride' ? 'Dulhan ki taraf se' : '-'}\nNaam: ${f.get('name') || '-'}\nStatus: ${f.get('attending')}\nGuests: ${f.get('guests')}\nMessage: ${f.get('msg') || '-'}`;
+  const text = `🙏 RSVP - ${side === 'bride' ? `${bName} & ${gName}` : `${gName} & ${bName}`} Wedding\nTaraf: ${side === 'groom' ? 'Dulhe ki taraf se' : side === 'bride' ? 'Dulhan ki taraf se' : '-'}\nNaam: ${f.get('name') || '-'}\nStatus: ${f.get('attending')}\nGuests: ${f.get('guests')}\nMessage: ${f.get('msg') || '-'}`;
   $('waLink').href = 'https://wa.me/' + rsvpNumber(side) + '?text=' + encodeURIComponent(text);
 }
 /* dulhe / dulhan ki taraf ke hisaab se number */
