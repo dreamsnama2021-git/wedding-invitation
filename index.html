@@ -233,6 +233,20 @@
     .hero-names .nm { font-size: 10cqw; }
     .hero-names .amp { font-size: 8.5cqw; }
   }
+  /* phones: the mandap photo; names sit in the open sky between the flowers and the palms */
+  @media (max-aspect-ratio: 5/8) {
+    .hero-zoom img { object-position: 66% 30%; }
+    .hero-title { top: 5%; }
+  }
+  /* shorter phones: less sky fits, so the names start higher and sit a little closer together */
+  @media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 5/8) {
+    .hero-zoom img { object-position: 66% 14%; object-position: 66% min(0px, calc(100% + 24vw)); }   /* always keeps the couple's feet in view */
+    .hero-title { top: 3%; }
+    .hero-pre { font-size: 7.2cqw; }
+    .hero-orn { margin: .8cqw 0; }
+    .hero-names .nm { font-size: 9.3cqw; }
+    .hero-names .amp { font-size: 7cqw; }
+  }
   .scroll-hint {
     position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
     font-family: var(--f-caps); font-size: 12px; letter-spacing: .3em; color: #4a3212; text-shadow: 0 0 8px rgba(255,246,228,.9); animation: bob 2s infinite;
@@ -616,6 +630,8 @@
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     #petals { display: none; }
   }
+  /* tall phones: "Scroll" goes to the middle, clear of the flowers in the corner */
+  @media (max-aspect-ratio: 27/50) { #hero .scroll-hint { left: 50%; right: auto; transform: translateX(-50%); } }
 </style>
 </head>
 <body>
@@ -655,6 +671,7 @@ Dr. Monalisa</p>
   <div class="hero-scene">
     <div class="hero-zoom">
       <picture>
+        <source media="(max-aspect-ratio: 5/8)" srcset="assets/hero-beach-phone.webp">
         <source media="(max-aspect-ratio: 4/5)" srcset="assets/hero-beach-mobile.webp">
         <img src="assets/hero-beach.webp" alt="Bride and groom walking on a beach at sunset, beside a flower-decked mandap">
       </picture>
