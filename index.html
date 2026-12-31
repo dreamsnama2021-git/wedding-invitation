@@ -185,13 +185,42 @@
   #musicBtn {
     position: fixed; z-index: 60;
     right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    width: 52px; height: 52px; border-radius: 50%;
+    height: 52px; min-width: 52px; padding: 0 16px 0 13px; gap: 8px; border-radius: 26px;
     background: var(--maroon); color: var(--gold-light); border: 2px solid var(--gold);
-    font-size: 22px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.3);
+    font-family: var(--f-body); font-weight: 700; font-size: 18px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.3);
     display: none; align-items: center; justify-content: center;
   }
   #musicBtn.show { display: flex; }
-  #musicBtn.playing { animation: spin 4s linear infinite; }
+  #musicBtn .note { font-size: 22px; line-height: 1; }
+  #musicBtn.playing .note { animation: spin 4s linear infinite; }
+  #musicBtn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+  #songMenu {
+    position: fixed; z-index: 61; width: 250px; padding: 8px;
+    right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    background: var(--white); border: 1.5px solid var(--gold); border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.3);
+  }
+  #songMenu[hidden] { display: none; }
+  #songMenu .song-opt { width: 100%; display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; justify-items: start; text-align: left; padding: 8px 10px; border: 0; border-radius: 10px; box-shadow: none; }
+  #songMenu .song-opt:hover { transform: none; }
+  #songMenu .song-opt .ic { grid-row: 1 / 3; }
+
+  /* ---------- Music chooser ---------- */
+  #music { padding-bottom: 0; }
+  .song-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  .song-opt {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 16px 10px 14px;
+    background: var(--white); color: var(--ink); border: 1.5px solid var(--gold); border-radius: 14px;
+    font-family: var(--f-body); cursor: pointer; box-shadow: 0 8px 20px rgba(50,70,50,.1);
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+  }
+  .song-opt:hover { transform: translateY(-2px); }
+  .song-opt:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+  .song-opt .ic { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; font-size: 15px; line-height: 1; }
+  .song-opt .nm { font-weight: 700; font-size: 19px; line-height: 1.2; }
+  .song-opt .by { font-size: 16px; line-height: 1.25; color: var(--muted); }
+  .song-opt.on { background: var(--maroon); color: var(--white); }
+  .song-opt.on .by { color: var(--gold-light); }
+  @media (max-width: 720px) { .song-grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
 
   /* ---------- Hero palace ---------- */
   #hero {
@@ -664,8 +693,9 @@ Dr. Monalisa</p>
 <div class="mandala m-left" aria-hidden="true"><canvas width="1000" height="1000"></canvas></div>
 <div class="mandala m-right" aria-hidden="true"><canvas width="1000" height="1000"></canvas></div>
 <div id="petals" aria-hidden="true"></div>
-<button id="musicBtn" aria-label="Music on or off">♪</button>
 <audio id="bgMusic" loop preload="none"></audio>
+<div id="songMenu" role="group" aria-label="Music options" hidden></div>
+<button type="button" id="musicBtn" aria-expanded="false" aria-controls="songMenu" aria-label="Music options"><span class="note" aria-hidden="true">♪</span><span class="tx">Music</span></button>
 
 <!-- ============ Beach hero ============ -->
 <header id="hero">
@@ -699,6 +729,16 @@ Dr. Monalisa</p>
 </header>
 
 <main>
+  <!-- Music chooser: the list comes from CONFIG.songs -->
+  <section id="music">
+    <div class="wrap center reveal">
+      <p class="eyebrow">Set the mood</p>
+      <h2 class="h2">Choose Your Music</h2>
+      <svg class="divider" viewBox="0 0 200 20" aria-hidden="true"><path d="M0 10 H82 M118 10 H200" stroke="#d6a23e"/><path d="M100 2 L108 10 L100 18 L92 10Z" fill="#d6a23e"/><circle cx="87" cy="10" r="2" fill="#d6a23e"/><circle cx="113" cy="10" r="2" fill="#d6a23e"/></svg>
+      <div class="song-grid" id="songGrid"></div>
+    </div>
+  </section>
+
   <!-- Save the dates: one scratch card per day (date on top, event underneath the foil) -->
   <section id="save">
     <div class="wrap center">
@@ -895,7 +935,13 @@ const CONFIG = {
   whatsappGroom: "919167141477",   // dulhe wale ka number: country code ke saath, bina + ke, jaise 91XXXXXXXXXX
   whatsappBride: "919987691439",   // dulhan wale ka number
   hashtag: "#ROSHOGOLLAFOUNDHERPURANPOLI",
-  music: "music/ocean-soft.mp3",       // naram harp music, peeche bahut halki lehrein (khud banayi, copyright-free). Khali "" = music nahi
+  // Music ke options: pehla wala door khulte hi bajta hai. Sab khud banaye hue, copyright-free. [] = music nahi
+  songs: [
+    { name: "Soft Ocean Harp", by: "Harp & gentle waves", file: "music/ocean-soft.mp3" },
+    { name: "Ocean Piano", by: "Soft piano & waves", file: "music/ocean-piano.mp3" },
+    { name: "Ocean Violin", by: "Soft strings & harp", file: "music/ocean-violin.mp3" },
+    { name: "Violin Entrance", by: "Warm strings & harp", file: "music/violin-entrance.mp3" }
+  ],
   theme: "sage"                         // "royal" = Maroon & Gold, "sage" = Sage Green + Champagne Gold
 };
 /* ========================================================= */
@@ -1084,36 +1130,60 @@ document.title = `${gName} & ${bName} | Shadi Invitation`;
 
 /* ---------- Gate → site ---------- */
 const audio = $('bgMusic');
-let musicOn = false, musicLoad = null;
-// Poori file pehle utarte hain: hosting tukdon mein (Range) nahi bhejti, aur iPhone Safari uske bina gaana nahi bajata
-function loadMusic() {
-  if (!musicLoad) musicLoad = fetch(CONFIG.music)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
-    .then(b => { audio.src = URL.createObjectURL(b); })
-    .catch(() => { audio.src = CONFIG.music; });
-  return musicLoad;
-}
-function setMusic(on) {
+const SONGS = CONFIG.songs || [];
+let cur = 0, musicOn = false, fileLoad = null, fileOf = '';
+const songLists = () => [$('songGrid'), $('songMenu')];   // same options on the page and behind the Music button
+function songMenu(open) { $('songMenu').hidden = !open; $('musicBtn').setAttribute('aria-expanded', open); }
+function showMusic(on) {
   musicOn = on;
   $('musicBtn').classList.toggle('playing', on);
-  if (!on) { audio.pause(); return; }
-  const start = () => audio.play();
-  if (audio.src) { start().catch(() => setMusic(false)); return; }
-  start().catch(() => {});             // tap ke andar hi play maangna zaroori hai, file baad mein aati hai
-  loadMusic().then(() => { if (musicOn) start().catch(() => setMusic(false)); });
+  songLists().forEach(list => [...list.children].forEach((b, i) => {
+    const now = on && i === cur;
+    b.classList.toggle('on', i === cur);
+    b.setAttribute('aria-pressed', now);
+    b.querySelector('.ic').textContent = now ? '❚❚' : '▶';
+  }));
 }
-if (CONFIG.music) {
+/* Own file. Poori file pehle utarte hain: hosting tukdon mein (Range) nahi bhejti, aur iPhone Safari uske bina gaana nahi bajata */
+function loadFile(file) {
+  if (fileOf === file) return fileLoad;
+  fileOf = file; audio.removeAttribute('src'); audio.load();   // purana music turant band
+  return fileLoad = fetch(file)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(b => { if (fileOf === file) audio.src = URL.createObjectURL(b); })
+    .catch(() => { if (fileOf === file) audio.src = file; });
+}
+function playFile(file) {
+  const mine = () => musicOn && SONGS[cur].file === file;
+  const start = () => audio.play().catch(() => { if (mine()) showMusic(false); });
+  if (fileOf === file && audio.src) return start();
+  const ready = loadFile(file);
+  audio.play().catch(() => {});        // tap ke andar hi play maangna zaroori hai, file baad mein aati hai
+  ready.then(() => { if (mine()) start(); });
+}
+function setMusic(on) {
+  showMusic(on);
+  if (on) playFile(SONGS[cur].file); else audio.pause();
+}
+if (SONGS.length) {
+  songLists().forEach(list => { list.innerHTML = SONGS.map(s => `<button type="button" class="song-opt"><span class="ic" aria-hidden="true">▶</span><span class="nm">${esc(s.name)}</span><span class="by">${esc(s.by)}</span></button>`).join('');
+    [...list.children].forEach((b, i) => { b.onclick = () => { const same = i === cur; cur = i; setMusic(same ? !musicOn : true); songMenu(false); }; });
+  });
+  showMusic(false);
   $('musicBtn').classList.add('show');
-  if (document.readyState === 'complete') loadMusic(); else addEventListener('load', loadMusic);
-}
-$('musicBtn').onclick = () => setMusic(!musicOn);
+  const early = () => { if (!fileOf) loadFile(SONGS[0].file); };
+  if (document.readyState === 'complete') early(); else addEventListener('load', early);
+  $('musicBtn').onclick = () => songMenu($('songMenu').hidden);
+  addEventListener('click', e => { if (!e.target.closest('#songMenu, #musicBtn')) songMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('songMenu').hidden) { songMenu(false); $('musicBtn').focus(); } });
+} else $('music').remove();
 let opened = false;
 function openGate() {
   if (opened) return;
   opened = true;
   const gate = $('gate');
   gate.classList.add('opening');
-  if (CONFIG.music && !musicOn) setMusic(true);
+  if (SONGS.length && !musicOn) setMusic(true);
   setTimeout(() => gate.classList.add('zoom'), 1100);
   setTimeout(() => {
     gate.classList.add('fade');
