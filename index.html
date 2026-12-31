@@ -1084,18 +1084,36 @@ document.title = `${gName} & ${bName} | Shadi Invitation`;
 
 /* ---------- Gate → site ---------- */
 const audio = $('bgMusic');
-if (CONFIG.music) { audio.src = CONFIG.music; $('musicBtn').classList.add('show'); }
-$('musicBtn').onclick = () => {
-  if (audio.paused) audio.play().then(() => $('musicBtn').classList.add('playing')).catch(() => {});
-  else { audio.pause(); $('musicBtn').classList.remove('playing'); }
-};
+let musicOn = false, musicLoad = null;
+// Poori file pehle utarte hain: hosting tukdon mein (Range) nahi bhejti, aur iPhone Safari uske bina gaana nahi bajata
+function loadMusic() {
+  if (!musicLoad) musicLoad = fetch(CONFIG.music)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(b => { audio.src = URL.createObjectURL(b); })
+    .catch(() => { audio.src = CONFIG.music; });
+  return musicLoad;
+}
+function setMusic(on) {
+  musicOn = on;
+  $('musicBtn').classList.toggle('playing', on);
+  if (!on) { audio.pause(); return; }
+  const start = () => audio.play();
+  if (audio.src) { start().catch(() => setMusic(false)); return; }
+  start().catch(() => {});             // tap ke andar hi play maangna zaroori hai, file baad mein aati hai
+  loadMusic().then(() => { if (musicOn) start().catch(() => setMusic(false)); });
+}
+if (CONFIG.music) {
+  $('musicBtn').classList.add('show');
+  if (document.readyState === 'complete') loadMusic(); else addEventListener('load', loadMusic);
+}
+$('musicBtn').onclick = () => setMusic(!musicOn);
 let opened = false;
 function openGate() {
   if (opened) return;
   opened = true;
   const gate = $('gate');
   gate.classList.add('opening');
-  if (CONFIG.music) $('musicBtn').click();
+  if (CONFIG.music && !musicOn) setMusic(true);
   setTimeout(() => gate.classList.add('zoom'), 1100);
   setTimeout(() => {
     gate.classList.add('fade');
